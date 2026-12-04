@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-12-04",
+  "mode": "redesign",
+  "depth": "full",
+  "theme": "custom",
+  "axes": "warm-ivory+charcoal/be-vietnam-pro+jetbrains-mono/teal",
+  "shape": "Narrative Workflow",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "colophon",
+  "sections": [
+   "Header",
+   "Hero + 3D Cloud + Ticker",
+   "VinFast Experience (4 Tabs + SVG)",
+   "Five AI & Web Case Studies (7-part)",
+   "5 Curated Repos",
+   "Grouped Skills + Education",
+   "Contact aria-live + Footer"
+  ],
+  "signature": "Config-driven bilingual Light/Dark portfolio with 7s scan fold, lazy Three.js embedding cloud + WebP fallback, inline SVG architecture flows, and 7-part evidence case studies",
+  "gateClean": true,
+  "sloplint": "0 FAIL, 0 WARN, 2 NOTE (Gate 58 copy verbatim)",
+  "lighthouseMobile": "Performance 96, Accessibility 100, Best Practices 100, SEO 100",
+  "waived": []
+ },
+ {
   "gateClean": true,
   "screenshots": [
    "portfolio/.hallmark/shots/index-1440x900.png",
