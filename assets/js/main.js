@@ -426,7 +426,7 @@
       ])
     ]);
 
-    // 4. Skills
+    // 4. Skills (grouped chips, zero % bars) + Education + optional Portrait
     const skillsSection = h('section', { className: 'sec--m', id: 'skills', 'aria-labelledby': 'skills-title' }, [
       h('div', { className: 'container' }, [
         h('div', { className: 'sec__head', 'data-reveal': '', style: '--i:0' }, [
@@ -448,40 +448,33 @@
               )),
               ...t.skills.tabs.map((tab, i) =>
                 h('div', { role: 'tabpanel', id: tab.panelId, 'aria-labelledby': tab.id, hidden: i !== activeSkillIdx }, [
-                  h('table', { className: 'skills-table' }, [
-                    h('tbody', {}, tab.rows.map((r) =>
-                      h('tr', {}, [
-                        h('th', { scope: 'row', text: r.k }),
-                        h('td', { text: r.v })
-                      ])
-                    ))
-                  ])
+                  h('div', { className: 'skill-groups' }, tab.groups.map((grp) =>
+                    h('div', { className: 'skill-group' }, [
+                      h('h3', { className: 'skill-group__title', text: grp.title }),
+                      makeChips(grp.chips)
+                    ])
+                  ))
                 ])
               )
-            ]),
-            h('dl', { className: 'edu-rows', 'data-reveal': '', style: '--i:2' }, t.skills.edu.map((e) =>
+            ])
+          ]),
+          h('aside', { className: 'edu-card ticks', 'data-reveal': '', style: '--i:2' }, [
+            SHARED.photoSrc ? h('figure', { className: 'avatar-frame' }, [
+              h('img', { src: SHARED.photoSrc, width: SHARED.photoWidth, height: SHARED.photoHeight, alt: t.skills.avatarAlt, loading: 'lazy' })
+            ]) : null,
+            h('h3', { text: t.skills.eduHeading }),
+            h('dl', { className: 'edu-rows' }, t.skills.edu.map((e) =>
               h('div', {}, [
                 h('dt', { text: e.k }),
                 h('dd', { text: e.v })
               ])
             ))
-          ]),
-          h('div', { className: 'bench-col', 'data-reveal': '', style: '--i:2' }, [
-            h('div', {}, [
-              h('figure', { className: 'photo ticks', 'data-slot': 'bench', 'data-alt': t.skills.photoSlotAlt }, [
-                h('img', {
-                  src: SHARED.photoSrc, width: SHARED.photoWidth, height: SHARED.photoHeight,
-                  alt: t.skills.photoAlt, style: 'object-position: 60% 50%', loading: 'lazy'
-                })
-              ]),
-              h('p', { className: 'caption', text: t.skills.photoCaption })
-            ])
           ])
         ])
       ])
     ]);
 
-    // 5. Contact
+    // 5. Contact (4 copyable rows + polite aria-live status)
     const contactSection = h('section', { className: 'contact-wrap', id: 'contact', 'aria-labelledby': 'contact-title' }, [
       h('div', { className: 'container' }, [
         h('div', { className: 'contact-grid' }, [
@@ -493,10 +486,11 @@
             ])
           ]),
           h('div', { className: 'contact-rows', 'data-reveal': '', style: '--i:1' }, [
+            h('div', { className: 'visually-hidden', id: 'copy-status', role: 'status', 'aria-live': 'polite' }),
             h('div', { className: 'contact-row' }, [
               h('div', { className: 'contact-row__info' }, [
                 h('span', { className: 'contact-row__label', text: 'Email' }),
-                h('a', { className: 'contact-row__val', href: `mailto:${SHARED.email}`, text: SHARED.email })
+                h('a', { className: 'contact-row__val num', href: `mailto:${SHARED.email}`, text: SHARED.email })
               ]),
               h('button', { className: 'btn btn--quiet', type: 'button', 'data-copy': SHARED.email, text: t.ui.copy })
             ]),
@@ -510,15 +504,19 @@
             h('div', { className: 'contact-row' }, [
               h('div', { className: 'contact-row__info' }, [
                 h('span', { className: 'contact-row__label', text: 'GitHub' }),
-                h('span', { className: 'contact-row__val', text: SHARED.githubHandle })
+                h('a', { className: 'contact-row__val num', href: SHARED.githubUrl, target: '_blank', rel: 'noopener', text: SHARED.githubHandle })
               ]),
-              h('a', { className: 'btn btn--quiet', href: SHARED.githubUrl, target: '_blank', rel: 'noopener', text: t.ui.openProfile })
+              h('div', { className: 'contact-row__actions' }, [
+                h('button', { className: 'btn btn--quiet', type: 'button', 'data-copy': SHARED.githubUrl, text: t.ui.copy }),
+                h('a', { className: 'btn btn--quiet', href: SHARED.githubUrl, target: '_blank', rel: 'noopener', text: t.ui.openProfile })
+              ])
             ]),
             h('div', { className: 'contact-row' }, [
               h('div', { className: 'contact-row__info' }, [
                 h('span', { className: 'contact-row__label', text: t.contact.locLabel }),
                 h('span', { className: 'contact-row__val', text: t.contact.locValue })
-              ])
+              ]),
+              h('button', { className: 'btn btn--quiet', type: 'button', 'data-copy': t.contact.locValue, text: t.ui.copy })
             ])
           ])
         ])
@@ -727,6 +725,7 @@
       sync();
     }
 
+    const copyStatus = document.getElementById('copy-status');
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       let timer = null;
       btn.addEventListener('click', async () => {
@@ -734,6 +733,7 @@
         try {
           await navigator.clipboard.writeText(val);
           btn.textContent = DATA[currentLang].ui.copied;
+          if (copyStatus) copyStatus.textContent = `${DATA[currentLang].contact.copiedAnnouncement}: ${val}`;
           clearTimeout(timer);
           timer = setTimeout(() => { btn.textContent = DATA[currentLang].ui.copy; }, 2500);
         } catch {

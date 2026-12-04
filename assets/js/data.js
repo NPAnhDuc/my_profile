@@ -14,7 +14,7 @@ globalThis.PORTFOLIO_DATA = {
     cloudFallbackDark: './assets/img/embedding-fallback-dark.webp',
     cloudWidth: 760,
     cloudHeight: 520,
-    photoSrc: './assets/img/avatar.webp',
+    photoSrc: '',
     photoWidth: 480,
     photoHeight: 480,
     tickerItems: ['PyTorch', 'LangGraph', 'Qdrant', 'QLoRA', 'Qwen3', 'YOLO', 'FastAPI', 'Next.js']
@@ -352,44 +352,45 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     skills: {
-      heading: '4. LLM, Vision và học vấn',
-      lead: 'Từ fine-tune mô hình đến hệ thống web.',
+      heading: '4. Kỹ năng & Học vấn',
+      lead: 'Phân nhóm năng lực thực tế (không dùng thang phần trăm) và nền tảng đào tạo.',
       tabsAria: 'Nhóm kỹ năng kỹ thuật',
       tabs: [
         {
-          id: 'sk-t1', panelId: 'sk-p1', label: 'AI, Agents và Vision',
-          rows: [
-            { k: 'Mô hình LLM', v: 'RAG, Agentic RAG, LLM-as-judge, Unsloth QLoRA' },
-            { k: 'Tác tử AI', v: 'LangGraph, tool calling, MCP, human-in-loop' },
-            { k: 'Thị giác máy', v: 'YOLO, Swin-T, ResNet, EfficientNet, OpenCV, MediaPipe' },
-            { k: 'Học máy', v: 'PyTorch, Scikit-learn, XGBoost, LightGBM, đa GPU' }
+          id: 'sk-t1', panelId: 'sk-p1', label: 'AI · Agents · Vision',
+          groups: [
+            { title: 'LLM/NLP', chips: ['RAG', 'Agentic RAG', 'LLM-as-judge', 'embeddings & semantic search', 'QLoRA (Unsloth)'] },
+            { title: 'Agents', chips: ['LangGraph', 'tool calling', 'MCP', 'hybrid rule + LLM', 'human-in-the-loop'] },
+            { title: 'Vision', chips: ['YOLO', 'Swin-T', 'ResNet', 'EfficientNet', 'OpenCV', 'MediaPipe'] },
+            { title: 'ML/DL', chips: ['PyTorch', 'Scikit-learn', 'XGBoost', 'LightGBM', 'multi-GPU'] }
           ]
         },
         {
-          id: 'sk-t2', panelId: 'sk-p2', label: 'Backend, Web và Công cụ',
-          rows: [
-            { k: 'Phục vụ mô hình', v: 'Ollama, GGUF, AWQ, Docker, vLLM' },
-            { k: 'Dữ liệu và API', v: 'Python, SQL, Pandas, Qdrant, ChromaDB, FastAPI, Express' },
-            { k: 'Giao diện Web', v: 'React, TypeScript, Next.js, Tailwind, Streamlit' },
-            { k: 'Quy trình QA', v: 'Git, GitHub Actions, Linux, n8n, Flowise, Jira, Codebeamer' }
+          id: 'sk-t2', panelId: 'sk-p2', label: 'Backend · Web · Công cụ',
+          groups: [
+            { title: 'Serving', chips: ['Ollama', 'GGUF/AWQ quantization', 'Docker', 'tích hợp endpoint vLLM'] },
+            { title: 'Backend/Data', chips: ['Python', 'SQL', 'Qdrant', 'ChromaDB', 'FastAPI', 'Express', 'Streamlit'] },
+            { title: 'Frontend', chips: ['React', 'TypeScript', 'Next.js', 'Tailwind'] },
+            { title: 'Tools', chips: ['Git', 'GitHub Actions', 'Linux', 'n8n', 'Flowise', 'Jira', 'Codebeamer'] }
           ]
         }
       ],
+      eduHeading: 'Học vấn & Chứng chỉ',
       edu: [
-        { k: 'ĐH Công nghiệp Hà Nội (2022 đến 2026)', v: 'KHMT, dự kiến tốt nghiệp 2026' },
-        { k: 'Chứng chỉ và ngoại ngữ', v: 'AI Fullstack (VTI Academy), tiếng Anh kỹ thuật' }
+        { k: 'ĐH Công nghiệp Hà Nội', v: 'Khoa học Máy tính · 2022 đến 2026 (dự kiến tốt nghiệp 2026)' },
+        { k: 'Chứng chỉ', v: 'AI Fullstack, VTI Academy' },
+        { k: 'Tiếng Anh', v: 'Đọc tài liệu kỹ thuật' }
       ],
-      photoAlt: 'Cổng sạc xe điện trong ánh sáng thành phố buổi tối',
-      photoSlotAlt: 'Xe điện đang cắm sạc ban đêm, đại diện cho mảng phần mềm ô tô',
-      photoCaption: 'Xe điện VinFast.'
+      avatarAlt: 'Ảnh chân dung Nguyễn Phan Anh Đức'
     },
     contact: {
-      heading: '5. Liên hệ Hà Nội',
-      lead: 'Trao đổi vị trí AI Engineer.',
+      heading: '5. Liên hệ',
+      lead: 'Trao đổi vị trí AI Engineer / LLM Engineer / Applied ML Engineer.',
       ctaLabel: 'Gửi email ngay',
       phoneLabel: 'Điện thoại',
       locLabel: 'Khu vực',
-      locValue: 'Mễ Trì, Hà Nội'
+      locValue: 'Mễ Trì, Hà Nội',
+      copiedAnnouncement: 'Đã sao chép vào bộ nhớ tạm'
     },
     footer: {
       location: 'Hà Nội, Việt Nam.'
@@ -728,44 +729,45 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     skills: {
-      heading: '4. LLM, Vision and Education',
-      lead: 'From model fine-tuning to web shipping.',
+      heading: '4. Skills & Education',
+      lead: 'Grouped capabilities with concrete tools (no arbitrary skill bars) and academic background.',
       tabsAria: 'Technical skill categories',
       tabs: [
         {
-          id: 'sk-t1', panelId: 'sk-p1', label: 'AI, Agents and Vision',
-          rows: [
-            { k: 'LLM & NLP', v: 'RAG, Agentic RAG, LLM-as-judge, Unsloth QLoRA' },
-            { k: 'AI Agents', v: 'LangGraph, tool calling, MCP, human-in-the-loop' },
-            { k: 'Computer Vision', v: 'YOLO, Swin-T, ResNet, EfficientNet, OpenCV, MediaPipe' },
-            { k: 'ML / DL', v: 'PyTorch, Scikit-learn, XGBoost, LightGBM, multi-GPU' }
+          id: 'sk-t1', panelId: 'sk-p1', label: 'AI · Agents · Vision',
+          groups: [
+            { title: 'LLM/NLP', chips: ['RAG', 'Agentic RAG', 'LLM-as-judge', 'embeddings & semantic search', 'QLoRA (Unsloth)'] },
+            { title: 'Agents', chips: ['LangGraph', 'tool calling', 'MCP', 'hybrid rule + LLM', 'human-in-the-loop'] },
+            { title: 'Vision', chips: ['YOLO', 'Swin-T', 'ResNet', 'EfficientNet', 'OpenCV', 'MediaPipe'] },
+            { title: 'ML/DL', chips: ['PyTorch', 'Scikit-learn', 'XGBoost', 'LightGBM', 'multi-GPU'] }
           ]
         },
         {
-          id: 'sk-t2', panelId: 'sk-p2', label: 'Backend, Web and Ops',
-          rows: [
-            { k: 'Model Serving', v: 'Ollama, GGUF, AWQ, Docker, vLLM' },
-            { k: 'Data & API', v: 'Python, SQL, Pandas, Qdrant, ChromaDB, FastAPI, Express' },
-            { k: 'Frontend', v: 'React, TypeScript, Next.js, Tailwind, Streamlit' },
-            { k: 'QA & Ops', v: 'Git, GitHub Actions, Linux, n8n, Flowise, Jira, Codebeamer' }
+          id: 'sk-t2', panelId: 'sk-p2', label: 'Backend · Web · Tools',
+          groups: [
+            { title: 'Serving', chips: ['Ollama', 'GGUF/AWQ quantization', 'Docker', 'vLLM endpoint integration'] },
+            { title: 'Backend/Data', chips: ['Python', 'SQL', 'Qdrant', 'ChromaDB', 'FastAPI', 'Express', 'Streamlit'] },
+            { title: 'Frontend', chips: ['React', 'TypeScript', 'Next.js', 'Tailwind'] },
+            { title: 'Tools', chips: ['Git', 'GitHub Actions', 'Linux', 'n8n', 'Flowise', 'Jira', 'Codebeamer'] }
           ]
         }
       ],
+      eduHeading: 'Education & Certifications',
       edu: [
-        { k: 'Hanoi University of Industry (2022 to 2026)', v: 'B.Sc. Computer Science, graduating 2026' },
-        { k: 'Certs and languages', v: 'AI Fullstack (VTI Academy), technical English' }
+        { k: 'Hanoi University of Industry', v: 'Computer Science · 2022 to 2026 (expected graduation 2026)' },
+        { k: 'Certification', v: 'AI Fullstack, VTI Academy' },
+        { k: 'English', v: 'Technical documentation reading' }
       ],
-      photoAlt: 'Close-up of an electric car charging with city lights at dusk',
-      photoSlotAlt: 'Electric vehicle charging plug representing automotive software domain',
-      photoCaption: 'VinFast EV.'
+      avatarAlt: 'Portrait of Nguyen Phan Anh Duc'
     },
     contact: {
-      heading: '5. Connect in Hanoi',
-      lead: 'Open for AI Engineer roles.',
+      heading: '5. Contact',
+      lead: 'Open for AI Engineer / LLM Engineer / Applied ML Engineer roles.',
       ctaLabel: 'Send email',
       phoneLabel: 'Phone',
       locLabel: 'Location',
-      locValue: 'Me Tri, Hanoi'
+      locValue: 'Me Tri, Hanoi',
+      copiedAnnouncement: 'Copied to clipboard'
     },
     footer: {
       location: 'Hanoi, Vietnam.'

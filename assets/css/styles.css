@@ -1364,7 +1364,7 @@ html:not(.js) [data-loop-toggle] {
   }
 }
 
-/* Section 4: Skills Table + Edu + EV Photo */
+/* Section 4: Skills Chips Groups & Education Card */
 .skills-split {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1373,85 +1373,79 @@ html:not(.js) [data-loop-toggle] {
 }
 .skills-main {
   display: grid;
-  gap: var(--space-2xl);
+  gap: var(--space-lg);
   min-width: 0;
 }
 [data-switch="skills"] .cloud-layers {
   margin-bottom: var(--space-lg);
 }
-.skills-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.skills-table th,
-.skills-table td {
-  padding: var(--space-md) var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-  vertical-align: top;
-  text-align: left;
-}
-.skills-table th {
-  width: 32%;
-  font-weight: 400;
-  color: var(--color-ink);
-  font-size: var(--text-md);
-}
-.skills-table td {
-  color: var(--color-ink-2);
-}
-
-.bench-col {
+.skill-groups {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
 }
-.photo {
-  aspect-ratio: 4 / 3;
-  margin: 0;
+.skill-group {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  transition: transform var(--dur-short) var(--ease-out);
 }
-.photo > img {
-  border-radius: var(--radius-card);
-  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
-  outline-offset: -1px;
-}
-.photo:hover {
-  transform: translateY(-3px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo,
-  .photo:hover {
-    transition: none;
-    transform: none;
-  }
-}
-.caption {
-  margin-top: var(--space-sm);
+.skill-group__title {
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  font-weight: 500;
+  color: var(--color-ink);
 }
-
+.edu-card {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+.edu-card h3 {
+  font-size: var(--text-title);
+}
 .edu-rows {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-columns);
+  gap: var(--space-md);
   margin: 0;
-  padding-top: var(--space-lg);
-  border-top: var(--rule-hair) solid var(--color-rule);
 }
 .edu-rows div {
   display: grid;
   gap: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 .edu-rows dt {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   color: var(--color-muted);
   font-weight: 400;
 }
 .edu-rows dd {
   margin: 0;
   color: var(--color-ink);
+  font-size: var(--text-sm);
   font-weight: 400;
+}
+.avatar-frame {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  max-width: 240px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+}
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.contact-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
 /* Section 5: Direct Hire Contact Close */
