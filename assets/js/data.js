@@ -84,50 +84,89 @@ globalThis.PORTFOLIO_DATA = {
     },
     experience: {
       heading: '1. Kinh nghiệm tại VinFast',
-      lead: 'Công cụ QA.',
+      lead: 'Hệ thống LLM & RAG phục vụ đội ngũ QA kiểm thử phần mềm ô tô.',
       meta: [
         { label: 'Đơn vị', value: 'VinFast JSC', num: false },
         { label: 'Vị trí', value: 'AI Engineer', num: false },
-        { label: 'Thời gian', value: 'Hiện tại', num: false },
-        { label: 'Người dùng', value: '20 đến 30', num: true }
+        { label: 'Thời gian', value: '[MM/2026] - Hiện tại', num: true },
+        { label: 'Quy mô', value: '20 đến 30 người dùng', num: true }
       ],
       tabsAria: 'Các hệ thống xây dựng tại VinFast',
       tabs: [
         {
           id: 'exp-t1', panelId: 'exp-p1', tabLabel: 'Trùng lặp Jira',
-          heading: 'Tìm trùng Jira ticket', stat: '1.800 ticket',
-          bullets: [
-            'Lai 75% semantic, 25% lexical và luật ECU.',
-            'Dùng Qdrant kèm retry backoff, LRU cache.'
+          heading: 'Phát hiện trùng lặp Jira', stat: '~1.800 ticket',
+          svgAria: 'Luồng phát hiện trùng lặp Jira qua cache, hybrid scoring và Qdrant nối endpoint vLLM',
+          svgLines: [[108, 134], [250, 276], [404, 430]], packetStartX: 108,
+          svgBoxes: [
+            { x: 4, w: 104, label: 'Jira MCP', highlight: false },
+            { x: 134, w: 116, label: 'Cache & Retry', highlight: false },
+            { x: 276, w: 128, label: '75/25 + ECU', highlight: true },
+            { x: 430, w: 106, label: 'Qdrant / vLLM', highlight: false }
           ],
-          stack: 'Qdrant, vLLM, Gemini fallback, Jira MCP'
+          bullets: [
+            'Hybrid scoring 75% semantic / 25% lexical kết hợp luật phạt sai lệch ECU và tính năng xe.',
+            'Migrate kho vector từ ChromaDB sang Qdrant cho khoảng 1.800 ticket.',
+            'Bổ sung retry backoff và cache embedding giảm độ trễ truy vấn.',
+            'Tích hợp endpoint vLLM nội bộ (OpenAI-compatible), Gemini fallback và Jira MCP server.'
+          ],
+          tags: ['Qdrant', 'vLLM endpoint', 'Gemini fallback', 'Jira MCP', 'Embeddings']
         },
         {
-          id: 'exp-t2', panelId: 'exp-p2', tabLabel: 'Trợ lý VIVI',
-          heading: 'QA Agent trợ lý VIVI', stat: '281 case',
-          bullets: [
-            'Luật chạy trước, Qwen3.5-4B kiểm tra ngữ nghĩa.',
-            'Xuất kết quả, độ tin cậy, chuyển ca thấp cho người duyệt.'
+          id: 'exp-t2', panelId: 'exp-p2', tabLabel: 'QA Agent VIVI',
+          heading: 'QA Agent cho trợ lý VIVI', stat: '281 test case',
+          svgAria: 'Luồng QA Agent VIVI chạy luật tất định trước qua Qwen3.5-4B local và chuyển ca thấp cho người duyệt',
+          svgLines: [[112, 138], [262, 288], [412, 436]], packetStartX: 112,
+          svgBoxes: [
+            { x: 4, w: 108, label: '281 Cases', highlight: false },
+            { x: 138, w: 124, label: 'Rule Engine', highlight: false },
+            { x: 288, w: 124, label: 'Qwen3.5-4B', highlight: true },
+            { x: 436, w: 100, label: 'Human Review', highlight: false }
           ],
-          stack: 'Tích hợp: Rule Engine, Qwen3.5-4B, Python'
+          bullets: [
+            'Đánh giá 281 test case thuộc nhóm "Command" của hệ thống hội thoại trên xe.',
+            'Rule engine chạy lọc tất định trước; Qwen3.5-4B local chỉ xử lý phần ngữ nghĩa.',
+            'Xuất đầy đủ kết quả, lý do đánh giá, độ tin cậy và Requirement ID.',
+            'Tự động chuyển các ca độ tin cậy thấp cho kỹ sư duyệt kiểm.'
+          ],
+          tags: ['Rule Engine', 'Qwen3.5-4B', 'Python', 'Human-in-the-loop']
         },
         {
-          id: 'exp-t3', panelId: 'exp-p3', tabLabel: 'Kiểm tra và RAG',
-          heading: 'Xác thực và sinh test case', stat: '5 nhóm lỗi',
-          bullets: [
-            'Kiểm tra mâu thuẫn Excel song song trước khi gọi LLM.',
-            'Truy vết FRS sang Jira và đối chiếu MATCH hay MISMATCH.'
+          id: 'exp-t3', panelId: 'exp-p3', tabLabel: 'Kiểm tra & RAG',
+          heading: 'Kiểm tra mâu thuẫn & RAG', stat: '5 nhóm lỗi',
+          svgAria: 'Luồng kiểm tra song song nhiều file Excel, truy vết FRS sang Jira và Codebeamer qua n8n và Flowise',
+          svgLines: [[112, 138], [260, 286], [404, 428]], packetStartX: 112,
+          svgBoxes: [
+            { x: 4, w: 108, label: 'Multi-Excel', highlight: false },
+            { x: 138, w: 122, label: '5 Rule Checks', highlight: false },
+            { x: 286, w: 118, label: 'RAG Trace', highlight: true },
+            { x: 428, w: 108, label: 'Jira / n8n', highlight: false }
           ],
-          stack: 'Tích hợp: RAG, Jira REST API, Codebeamer, n8n, Flowise'
+          bullets: [
+            'Engine phát hiện mâu thuẫn 5 loại trên Excel chạy song song nhiều tệp đầu vào.',
+            'Ứng dụng RAG sinh test case từ tài liệu đặc tả.',
+            'Truy vết tự động FRS sang Jira đối chiếu mức độ khớp yêu cầu.',
+            'Tích hợp đồng bộ qua Jira REST API, Codebeamer, n8n và Flowise.'
+          ],
+          tags: ['RAG', 'Jira REST API', 'Codebeamer', 'n8n', 'Flowise']
         },
         {
-          id: 'exp-t4', panelId: 'exp-p4', tabLabel: 'On-Premises',
-          heading: 'Triển khai AI nội bộ', stat: 'Qwen2.5-14B',
-          bullets: [
-            'Thiết kế hạ tầng chạy trên Linux GPU giảm phụ thuộc cloud.',
-            'Tách dịch vụ suy luận 14B và embedding theo từng container.'
+          id: 'exp-t4', panelId: 'exp-p4', tabLabel: 'On-premises',
+          heading: 'Kiến trúc AI On-premises', stat: '14B local',
+          svgAria: 'Kế hoạch hạ tầng GPU Linux chạy container suy luận Qwen2.5-14B và embedding Ollama',
+          svgLines: [[110, 136], [260, 286], [412, 436]], packetStartX: 110,
+          svgBoxes: [
+            { x: 4, w: 106, label: 'QA Clients', highlight: false },
+            { x: 136, w: 124, label: 'Ollama Docker', highlight: false },
+            { x: 286, w: 126, label: 'Qwen2.5-14B', highlight: true },
+            { x: 436, w: 100, label: 'Linux GPU', highlight: false }
           ],
-          stack: 'Tích hợp: Qwen2.5-14B-Instruct, nomic-embed-text, Ollama, Docker'
+          bullets: [
+            'Lập kế hoạch hạ tầng GPU Linux vận hành AI nội bộ, giảm phụ thuộc cloud.',
+            'Tách độc lập container phục vụ suy luận Qwen2.5-14B-Instruct.',
+            'Triển khai riêng dịch vụ embedding nomic-embed-text qua Ollama và Docker.'
+          ],
+          tags: ['Qwen2.5-14B-Instruct', 'nomic-embed-text', 'Ollama', 'Docker', 'Linux GPU']
         }
       ]
     },
@@ -382,50 +421,89 @@ globalThis.PORTFOLIO_DATA = {
     },
     experience: {
       heading: '1. Experience at VinFast',
-      lead: 'QA tooling.',
+      lead: 'Internal LLM & RAG QA systems for automotive software engineering.',
       meta: [
         { label: 'Company', value: 'VinFast JSC', num: false },
         { label: 'Role', value: 'AI Engineer', num: false },
-        { label: 'Period', value: 'Present', num: false },
-        { label: 'Users', value: '20 to 30', num: true }
+        { label: 'Period', value: '[MM/2026] - Present', num: true },
+        { label: 'Users', value: '20 to 30 internal', num: true }
       ],
       tabsAria: 'Systems built at VinFast',
       tabs: [
         {
           id: 'exp-t1', panelId: 'exp-p1', tabLabel: 'Jira Duplicates',
-          heading: 'Jira Duplicate Ticket Detector', stat: '1,800 tickets',
-          bullets: [
-            'Hybrid 75% semantic, 25% lexical and ECU rules.',
-            'Qdrant vector search with backoff and LRU cache.'
+          heading: 'Jira Duplicate Detection', stat: '~1,800 tickets',
+          svgAria: 'Jira duplicate detection pipeline with cache, hybrid scoring, Qdrant and vLLM endpoint',
+          svgLines: [[108, 134], [250, 276], [404, 430]], packetStartX: 108,
+          svgBoxes: [
+            { x: 4, w: 104, label: 'Jira MCP', highlight: false },
+            { x: 134, w: 116, label: 'Cache & Retry', highlight: false },
+            { x: 276, w: 128, label: '75/25 + ECU', highlight: true },
+            { x: 430, w: 106, label: 'Qdrant / vLLM', highlight: false }
           ],
-          stack: 'Qdrant, vLLM, Gemini fallback, Jira MCP'
+          bullets: [
+            'Hybrid 75% semantic / 25% lexical scoring paired with ECU and vehicle-feature mismatch penalty rules.',
+            'Migrated vector retrieval from ChromaDB to Qdrant across ~1,800 tickets.',
+            'Added exponential retry backoff and embedding cache to cut duplicate API latency.',
+            'Integrated internal OpenAI-compatible vLLM endpoint, Gemini fallback, and Jira MCP server.'
+          ],
+          tags: ['Qdrant', 'vLLM endpoint', 'Gemini fallback', 'Jira MCP', 'Embeddings']
         },
         {
-          id: 'exp-t2', panelId: 'exp-p2', tabLabel: 'VIVI Agent',
-          heading: 'VIVI In-Car Chatbot QA Agent', stat: '281 cases',
-          bullets: [
-            'Deterministic rules run first; local Qwen3.5-4B handles semantics.',
-            'Outputs result, reason, confidence and routes low scores to review.'
+          id: 'exp-t2', panelId: 'exp-p2', tabLabel: 'VIVI QA Agent',
+          heading: 'QA Agent for VIVI', stat: '281 test cases',
+          svgAria: 'VIVI QA pipeline running deterministic rules first, local Qwen3.5-4B semantics, and human review routing',
+          svgLines: [[112, 138], [262, 288], [412, 436]], packetStartX: 112,
+          svgBoxes: [
+            { x: 4, w: 108, label: '281 Cases', highlight: false },
+            { x: 138, w: 124, label: 'Rule Engine', highlight: false },
+            { x: 288, w: 124, label: 'Qwen3.5-4B', highlight: true },
+            { x: 436, w: 100, label: 'Human Review', highlight: false }
           ],
-          stack: 'Stack: Rule Engine, Qwen3.5-4B, Python'
+          bullets: [
+            'Evaluated 281 test cases in the in-car assistant "Command" category.',
+            'Runs deterministic validation rules first; local Qwen3.5-4B handles semantic judgment only.',
+            'Outputs structured verdicts, reasoning, confidence scores, and Requirement IDs.',
+            'Routes low-confidence evaluations automatically to human reviewers.'
+          ],
+          tags: ['Rule Engine', 'Qwen3.5-4B', 'Python', 'Human-in-the-loop']
         },
         {
           id: 'exp-t3', panelId: 'exp-p3', tabLabel: 'Validation & RAG',
-          heading: 'Rule-First Validation and RAG', stat: '5 categories',
-          bullets: [
-            'Parallel Excel contradiction checks before calling the LLM.',
-            'FRS-to-Jira traceability and test-plan diffing via n8n, Flowise.'
+          heading: 'Multi-File Validation & RAG', stat: '5 conflict types',
+          svgAria: 'Parallel multi-Excel contradiction checks and FRS-to-Jira traceability via RAG, n8n and Flowise',
+          svgLines: [[112, 138], [260, 286], [404, 428]], packetStartX: 112,
+          svgBoxes: [
+            { x: 4, w: 108, label: 'Multi-Excel', highlight: false },
+            { x: 138, w: 122, label: '5 Rule Checks', highlight: false },
+            { x: 286, w: 118, label: 'RAG Trace', highlight: true },
+            { x: 428, w: 108, label: 'Jira / n8n', highlight: false }
           ],
-          stack: 'Stack: RAG, Jira REST API, Codebeamer, n8n, Flowise'
+          bullets: [
+            'Parallel contradiction engine detecting 5 conflict categories across multiple Excel sheets.',
+            'RAG pipeline generating test cases grounded in technical specification docs.',
+            'Automated FRS-to-Jira traceability verification across engineering tickets.',
+            'Orchestrated workflows with Jira REST API, Codebeamer, n8n, and Flowise.'
+          ],
+          tags: ['RAG', 'Jira REST API', 'Codebeamer', 'n8n', 'Flowise']
         },
         {
           id: 'exp-t4', panelId: 'exp-p4', tabLabel: 'On-Premises',
-          heading: 'On-Premises AI Architecture', stat: 'Qwen2.5-14B',
-          bullets: [
-            'Designed Linux GPU local deployment to reduce cloud reliance.',
-            'Containerized 14B inference and embedding services with Ollama.'
+          heading: 'On-Premises AI Plan', stat: '14B local',
+          svgAria: 'Linux GPU on-premises plan with containerized Qwen2.5-14B inference and Ollama embeddings',
+          svgLines: [[110, 136], [260, 286], [412, 436]], packetStartX: 110,
+          svgBoxes: [
+            { x: 4, w: 106, label: 'QA Clients', highlight: false },
+            { x: 136, w: 124, label: 'Ollama Docker', highlight: false },
+            { x: 286, w: 126, label: 'Qwen2.5-14B', highlight: true },
+            { x: 436, w: 100, label: 'Linux GPU', highlight: false }
           ],
-          stack: 'Stack: Qwen2.5-14B-Instruct, nomic-embed-text, Ollama, Docker'
+          bullets: [
+            'Planned local Linux GPU AI infrastructure to eliminate external cloud dependency.',
+            'Isolated 14B inference (Qwen2.5-14B-Instruct) and embedding containers.',
+            'Standardized local serving stack using nomic-embed-text, Ollama, and Docker.'
+          ],
+          tags: ['Qwen2.5-14B-Instruct', 'nomic-embed-text', 'Ollama', 'Docker', 'Linux GPU']
         }
       ]
     },

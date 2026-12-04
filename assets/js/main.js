@@ -114,6 +114,10 @@
     ])
   ];
 
+  const makeChips = (tags = []) => h('ul', { className: 'stack-chips' }, tags.map((tag) =>
+    h('li', { className: 'stack-chip', text: tag })
+  ));
+
   const makeArchDiagram = (item) => h('div', { className: 'arch-diagram' }, [
     svgEl('svg', { viewBox: '0 0 540 76', role: 'img', 'aria-label': item.svgAria }, [
       ...item.svgLines.map(([x1, x2]) => svgEl('line', {
@@ -128,7 +132,8 @@
         }),
         svgEl('text', {
           x: b.x + b.w / 2, y: 42, 'text-anchor': 'middle',
-          fill: b.highlight ? 'var(--color-signal)' : 'var(--color-ink)', 'font-size': 12
+          fill: b.highlight ? 'var(--color-signal)' : 'var(--color-ink)', 'font-size': 11,
+          'font-family': 'var(--font-mono)'
         }, b.label)
       ])
     ])
@@ -314,8 +319,9 @@
                   h('h3', { text: tab.heading }),
                   h('span', { className: 'panel__stat', text: tab.stat })
                 ]),
+                makeArchDiagram(tab),
                 h('ul', { className: 'panel__list' }, tab.bullets.map((b) => h('li', { text: b }))),
-                h('p', { className: 'panel__stack', text: tab.stack })
+                makeChips(tab.tags)
               ])
             )
           ])

@@ -875,7 +875,7 @@ html:not(.js) [data-loop-toggle] {
   }
 }
 
-/* Section 1: Experience Split + Interactive System Inspector */
+/* Section 1: Experience Split (Brittany-style sticky rail on desktop) + Inspector */
 .exp-split {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -883,8 +883,15 @@ html:not(.js) [data-loop-toggle] {
   align-items: start;
 }
 .exp-meta {
+  position: sticky;
+  top: 84px;
   display: grid;
   gap: var(--space-lg);
+}
+@media (max-width: 60rem) {
+  .exp-meta {
+    position: static;
+  }
 }
 .exp-meta__list {
   display: grid;
@@ -1023,6 +1030,7 @@ html:not(.js) [data-loop-toggle] {
   font-size: var(--text-title);
 }
 .panel__stat {
+  font-family: var(--font-mono);
   font-size: var(--text-md);
   color: var(--color-signal);
   font-variant-numeric: tabular-nums;
@@ -1043,6 +1051,24 @@ html:not(.js) [data-loop-toggle] {
   font-size: var(--text-sm);
   color: var(--color-muted);
   padding-top: var(--space-xs);
+}
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-xs) 0 0;
+}
+.stack-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 4px 10px;
 }
 
 /* Section 2: Selected Projects + Animated Packet-Flow Architecture Diagram */
