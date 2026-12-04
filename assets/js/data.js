@@ -2,43 +2,50 @@
 globalThis.PORTFOLIO_DATA = {
   shared: {
     brandName: 'Nguyễn Phan Anh Đức',
+    roleTitle: 'AI Engineer',
+    cvUrl: './cv/Nguyen-Phan-Anh-Duc-AI-Engineer.pdf',
     email: '30102004duc@gmail.com',
     phoneDisplay: '0911 518 651',
     phoneHref: 'tel:0911518651',
     githubHandle: 'github.com/NPAnhDuc',
     githubUrl: 'https://github.com/NPAnhDuc',
     githubReposUrl: 'https://github.com/NPAnhDuc?tab=repositories',
-    photoSrc: './assets/img/close-up-of-an-electric-car-charging-traffic-lights-in-a-blu-1920.jpg',
-    photoWidth: 1920,
-    photoHeight: 1277,
-    photoCreditAuthor: 'Ivan Radic',
-    photoCreditUrl: 'https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg',
+    cloudFallbackLight: './assets/img/embedding-fallback.webp',
+    cloudFallbackDark: './assets/img/embedding-fallback-dark.webp',
+    cloudWidth: 760,
+    cloudHeight: 520,
+    photoSrc: './assets/img/avatar.webp',
+    photoWidth: 480,
+    photoHeight: 480,
     tickerItems: ['PyTorch', 'LangGraph', 'Qdrant', 'QLoRA', 'Qwen3', 'YOLO', 'FastAPI', 'Next.js']
   },
   vi: {
     meta: {
-      title: 'Nguyễn Phan Anh Đức, AI Engineer',
-      description: 'Hồ sơ kỹ thuật của Nguyễn Phan Anh Đức: AI Engineer tại VinFast, xây dựng hệ thống LLM QA, RAG, Vector DB, fine-tuning QLoRA và thị giác máy tính.'
+      title: 'Nguyễn Phan Anh Đức – AI Engineer',
+      description: 'Nguyễn Phan Anh Đức – AI Engineer tại VinFast: xây dựng công cụ QA dùng LLM, RAG, agent (LangGraph, MCP), fine-tune LLM nhỏ (QLoRA) và computer vision (YOLO, Swin-T).'
     },
     ui: {
-      skip: 'Tới nội dung',
+      skip: 'Bỏ qua tới nội dung',
       navAria: 'Điều hướng chính',
       homeAria: 'Trang chủ Nguyễn Phan Anh Đức',
       langGroupAria: 'Chọn ngôn ngữ',
       modeAria: 'Chuyển chế độ sáng tối',
       menuLabel: 'Menu',
+      downloadCv: 'Tải CV (PDF)',
+      downloadCvShort: 'Tải CV',
+      githubIconAria: 'Mở GitHub của Nguyễn Phan Anh Đức',
       pause: 'Tạm dừng',
       play: 'Phát',
-      modeToDark: 'Nền tối',
-      modeToLight: 'Nền sáng',
+      modeToDark: 'Tối',
+      modeToLight: 'Sáng',
       copy: 'Sao chép',
       copied: 'Đã sao chép',
       openProfile: 'Mở hồ sơ',
       openRepo: 'Mở repo',
       openGithub: 'Mở GitHub',
       tickerAria: 'Công nghệ cốt lõi',
-      footerCreditLabel: 'Ảnh:',
-      footerCreditLicense: '(CC BY 2.0, Wikimedia Commons).'
+      footerUpdatedLabel: 'Cập nhật lần cuối:',
+      footerUpdatedValue: '[tháng/năm]'
     },
     nav: [
       { href: '#experience', label: 'Kinh nghiệm' },
@@ -49,28 +56,30 @@ globalThis.PORTFOLIO_DATA = {
     ],
     navEmailLabel: 'Email',
     hero: {
-      title: 'AI Engineer cho hệ thống thực chiến',
-      lead: 'Kỹ sư AI tại VinFast: RAG, QLoRA, Vision.',
-      ctaPrimary: 'Liên hệ ngay',
-      ctaSecondary: 'GitHub',
+      identity: 'Nguyễn Phan Anh Đức – AI Engineer',
+      title: 'AI Engineer xây hệ thống LLM & Vision chạy thật',
+      lead: 'AI Engineer tại VinFast, làm công cụ QA dùng LLM cho kiểm thử phần mềm ô tô; hướng chính là RAG, agent (LangGraph, MCP), fine-tune LLM nhỏ (QLoRA) và computer vision (YOLO, Swin-T).',
+      ctaPrimary: 'Liên hệ',
+      ctaSecondary: 'Xem dự án',
       metrics: [
-        { label: 'VIVI Agent', value: '281', count: 281, decimals: 0, suffix: '', unit: 'case' },
-        { label: 'Qdrant RAG', value: '1.800', count: 1800, decimals: 0, suffix: '', unit: 'ticket' },
-        { label: 'Giữ nghĩa', value: '91,8%', count: 91.8, decimals: 1, suffix: '%', unit: 'QLoRA' }
+        { value: '281', count: 281, decimals: 0, suffix: '', label: 'test case được QA Agent đánh giá (VIVI)' },
+        { value: '1.800', count: 1800, decimals: 0, suffix: '', label: 'ticket Jira được đánh chỉ mục trong Qdrant' },
+        { value: '91,8%', count: 91.8, decimals: 1, suffix: '%', label: 'preservation accuracy sau QLoRA (FluentLoop)' }
       ],
-      canvasAria: 'Không gian điểm 3D tương tác gồm bốn cụm kiến trúc AI thực tế của Nguyễn Phan Anh Đức',
-      clustersAria: 'Lọc cụm năng lực trên biểu đồ',
+      canvasAria: 'Biểu đồ không gian điểm 3D bốn cụm AI thực tế: RAG/QA, Fine-tuning QLoRA, Computer Vision và Web Engineering',
+      fallbackAlt: 'Biểu đồ trực quan 4 cụm kiến trúc AI thực tế (RAG, QLoRA, YOLO, Web)',
+      clustersAria: 'Lọc cụm năng lực trên biểu đồ 3D',
       clusters: [
         { id: 'all', label: 'Tất cả' },
-        { id: 'rag', label: 'Tìm kiếm và QA' },
-        { id: 'ft', label: 'Tinh chỉnh LLM' },
-        { id: 'cv', label: 'Thị giác máy' }
+        { id: 'rag', label: 'RAG & QA' },
+        { id: 'ft', label: 'Fine-tune QLoRA' },
+        { id: 'cv', label: 'Vision' }
       ],
       callouts: {
         all: { pName: 'Qdrant + vLLM', pVal: '1.800 ticket', sName: 'Qwen3-1.7B', sVal: '91,8% giữ nghĩa' },
-        rag: { pName: 'VIVI QA Agent', pVal: '281 test case (Qwen3.5-4B)', sName: 'Tìm trùng Jira', sVal: '20 đến 30 người dùng' },
-        ft: { pName: 'Dữ liệu ngữ pháp', pVal: '807 train, 267 dev, 43 blind', sName: 'FluentLoop QLoRA', sVal: '80,9% sửa chuẩn' },
-        cv: { pName: 'Fundus Swin-T', pVal: '5 lớp trên 2×T4 GPU', sName: 'YOLO X-quang tay', sVal: 'Held-out mAP' }
+        rag: { pName: 'QA Agent VIVI', pVal: '281 test case', sName: 'Trùng lặp Jira', sVal: '20–30 người dùng' },
+        ft: { pName: 'Dữ liệu FluentLoop', pVal: '807 / 267 / 43', sName: 'Qwen3-1.7B QLoRA', sVal: '80,9% sửa đúng' },
+        cv: { pName: 'Võng mạc Swin-T', pVal: '5 bộ dữ liệu gộp', sName: 'YOLO X-quang tay', sVal: 'Đo trên tập held-out' }
       }
     },
     experience: {
@@ -310,8 +319,8 @@ globalThis.PORTFOLIO_DATA = {
   },
   en: {
     meta: {
-      title: 'Nguyen Phan Anh Duc, AI Engineer',
-      description: 'Engineering portfolio of Nguyen Phan Anh Duc: AI Engineer at VinFast working on LLM QA agents, RAG, Vector DB, QLoRA fine-tuning, and computer vision.'
+      title: 'Nguyen Phan Anh Duc – AI Engineer',
+      description: 'Engineering portfolio of Nguyen Phan Anh Duc – AI Engineer at VinFast building LLM QA agents, RAG, LangGraph, MCP, QLoRA fine-tuning, and computer vision systems.'
     },
     ui: {
       skip: 'Skip to content',
@@ -320,6 +329,9 @@ globalThis.PORTFOLIO_DATA = {
       langGroupAria: 'Select language',
       modeAria: 'Toggle light and dark theme',
       menuLabel: 'Menu',
+      downloadCv: 'Download CV (PDF)',
+      downloadCvShort: 'CV PDF',
+      githubIconAria: 'Open GitHub profile NPAnhDuc',
       pause: 'Pause',
       play: 'Play',
       modeToDark: 'Dark',
@@ -330,8 +342,8 @@ globalThis.PORTFOLIO_DATA = {
       openRepo: 'Open repo',
       openGithub: 'Open GitHub',
       tickerAria: 'Core engineering stack',
-      footerCreditLabel: 'Photos:',
-      footerCreditLicense: '(CC BY 2.0, Wikimedia Commons).'
+      footerUpdatedLabel: 'Last updated:',
+      footerUpdatedValue: '[MM/YYYY]'
     },
     nav: [
       { href: '#experience', label: 'Experience' },
@@ -342,28 +354,30 @@ globalThis.PORTFOLIO_DATA = {
     ],
     navEmailLabel: 'Email',
     hero: {
-      title: 'AI Engineer for production systems',
-      lead: 'AI Engineer at VinFast: RAG, QLoRA, Vision.',
-      ctaPrimary: 'Get in touch',
-      ctaSecondary: 'GitHub',
+      identity: 'Nguyen Phan Anh Duc – AI Engineer',
+      title: 'AI Engineer building LLM & vision systems that ship.',
+      lead: 'AI Engineer at VinFast building LLM-powered QA tooling for automotive software testing; focused on RAG, agents (LangGraph, MCP), small-LLM QLoRA fine-tuning, and computer vision (YOLO, Swin-T).',
+      ctaPrimary: 'Contact',
+      ctaSecondary: 'View projects',
       metrics: [
-        { label: 'VIVI Agent', value: '281', count: 281, decimals: 0, suffix: '', unit: 'cases' },
-        { label: 'Qdrant RAG', value: '1,800', count: 1800, decimals: 0, suffix: '', unit: 'tickets' },
-        { label: 'Keep', value: '91.8%', count: 91.8, decimals: 1, suffix: '%', unit: 'QLoRA' }
+        { value: '281', count: 281, decimals: 0, suffix: '', label: 'test cases evaluated by QA Agent (VIVI)' },
+        { value: '1,800', count: 1800, decimals: 0, suffix: '', label: 'Jira tickets indexed in Qdrant' },
+        { value: '91.8%', count: 91.8, decimals: 1, suffix: '%', label: 'preservation accuracy after QLoRA (FluentLoop)' }
       ],
-      canvasAria: 'Interactive 3D point cloud representing four practical AI engineering clusters by Nguyen Phan Anh Duc',
-      clustersAria: 'Filter AI architecture clusters',
+      canvasAria: 'Interactive 3D point cloud representing four practical AI systems clusters',
+      fallbackAlt: 'Static visualization of four AI architecture clusters (RAG, QLoRA, YOLO, Web)',
+      clustersAria: 'Filter 3D architecture clusters',
       clusters: [
-        { id: 'all', label: 'All clusters' },
-        { id: 'rag', label: 'Search and QA' },
-        { id: 'ft', label: 'LLM fine-tune' },
+        { id: 'all', label: 'All' },
+        { id: 'rag', label: 'RAG & QA' },
+        { id: 'ft', label: 'QLoRA Tuning' },
         { id: 'cv', label: 'Vision' }
       ],
       callouts: {
-        all: { pName: 'Qdrant + vLLM', pVal: '1,800 tickets', sName: 'Qwen3-1.7B', sVal: '91.8% keep' },
-        rag: { pName: 'VIVI QA Agent', pVal: '281 test cases', sName: 'Jira Duplicate', sVal: '20 to 30 users' },
-        ft: { pName: 'GEC Corpus', pVal: '807 / 267 / 43', sName: 'FluentLoop QLoRA', sVal: '80.9% match' },
-        cv: { pName: 'Fundus Swin-T', pVal: '5 grades on 2×T4', sName: 'Hand X-ray YOLO', sVal: 'Held-out mAP' }
+        all: { pName: 'Qdrant + vLLM', pVal: '1,800 tickets', sName: 'Qwen3-1.7B', sVal: '91.8% preserved' },
+        rag: { pName: 'VIVI QA Agent', pVal: '281 test cases', sName: 'Jira Duplicate', sVal: '20–30 internal users' },
+        ft: { pName: 'FluentLoop Dataset', pVal: '807 / 267 / 43', sName: 'Qwen3-1.7B QLoRA', sVal: '80.9% exact match' },
+        cv: { pName: 'Fundus Swin-T', pVal: '5 merged datasets', sName: 'Hand X-ray YOLO', sVal: 'Held-out evaluation' }
       }
     },
     experience: {

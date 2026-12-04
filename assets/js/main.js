@@ -134,7 +134,12 @@
     ])
   ]);
 
+  const makeGithubSvg = () => svgEl('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, [
+    svgEl('path', { d: 'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.36 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z' })
+  ]);
+
   let cloudController = null;
+  let cachedThree = null;
   let tickerState = { seen: true, hover: false, focus: false, held: reduceMotion };
 
   const renderPage = () => {
@@ -144,6 +149,11 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', t.meta.description);
 
+    if (cloudController && cloudController.dispose) {
+      cloudController.dispose();
+      cloudController = null;
+    }
+
     const mount = document.getElementById('app-root');
     mount.textContent = '';
 
@@ -151,7 +161,7 @@
     mount.appendChild(h('a', { className: 'skip', href: '#main', text: t.ui.skip }));
     mount.appendChild(h('div', { className: 'spine', 'aria-hidden': 'true' }));
 
-    // Header
+    // Header (3.0)
     const header = h('header', { className: 'nav-wrap' }, [
       h('div', { className: 'container' }, [
         h('nav', { className: 'nav', 'aria-label': t.ui.navAria }, [
@@ -163,8 +173,9 @@
           h('div', { className: 'nav__right' }, [
             h('div', { className: 'nav__tools' }, [
               ...makeControlsGroup(t),
-              h('a', { className: 'btn btn--line btn--quiet nav__cta', href: `mailto:${SHARED.email}`, text: t.navEmailLabel })
+              h('a', { className: 'btn btn--line btn--quiet nav__cta', href: SHARED.cvUrl, target: '_blank', rel: 'noopener', download: 'Nguyen-Phan-Anh-Duc-AI-Engineer.pdf', text: t.ui.downloadCv })
             ]),
+            h('a', { className: 'btn btn--line nav__mobile-cv', href: SHARED.cvUrl, target: '_blank', rel: 'noopener', download: 'Nguyen-Phan-Anh-Duc-AI-Engineer.pdf', text: t.ui.downloadCvShort }),
             h('button', { className: 'btn btn--quiet nav__menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'mobile-nav', text: t.ui.menuLabel })
           ])
         ])
@@ -172,37 +183,48 @@
       h('div', { className: 'nav-drawer', id: 'mobile-nav', hidden: true }, [
         h('div', { className: 'container' }, [
           h('ul', {}, t.nav.map((n) => h('li', {}, h('a', { href: n.href, text: n.label })))),
-          h('div', { className: 'nav-drawer__tools' }, makeControlsGroup(t))
+          h('div', { className: 'nav-drawer__tools' }, [
+            ...makeControlsGroup(t),
+            h('a', { className: 'btn btn--line', href: `mailto:${SHARED.email}`, text: t.navEmailLabel })
+          ])
         ])
       ])
     ]);
     mount.appendChild(header);
 
-    // Hero Section
+    // Hero Section (3.1 — 7-second scan)
     const curCallout = t.hero.callouts[activeCluster] || t.hero.callouts.all;
     const heroSection = h('section', { className: 'hero', 'aria-labelledby': 'hero-title' }, [
       h('div', { className: 'container' }, [
         h('div', { className: 'hero__grid' }, [
           h('div', { className: 'hero__copy' }, [
-            h('h1', { id: 'hero-title', text: t.hero.title }),
+            h('h1', { id: 'hero-title' }, [
+              h('span', { className: 'hero__identity', text: t.hero.identity }),
+              h('span', { className: 'hero__headline', text: t.hero.title })
+            ]),
             h('p', { className: 'lead', 'data-reveal': '', style: '--i:1', text: t.hero.lead }),
             h('div', { className: 'hero__actions', 'data-reveal': '', style: '--i:2' }, [
-              h('a', { className: 'btn btn--primary', href: '#contact', text: t.hero.ctaPrimary }),
-              h('a', { className: 'btn btn--line', href: SHARED.githubUrl, target: '_blank', rel: 'noopener', text: t.hero.ctaSecondary })
+              h('a', { className: 'btn btn--primary', href: `mailto:${SHARED.email}`, text: t.hero.ctaPrimary }),
+              h('a', { className: 'btn btn--line', href: '#projects', text: t.hero.ctaSecondary }),
+              h('a', { className: 'icon-btn', href: SHARED.githubUrl, target: '_blank', rel: 'noopener', 'aria-label': t.ui.githubIconAria }, makeGithubSvg())
             ]),
             h('dl', { className: 'hero__metrics ticks', 'data-reveal': '', style: '--i:3' }, t.hero.metrics.map((m) =>
               h('div', {}, [
                 h('dt', { text: m.label }),
                 h('dd', { className: 'num' }, [
-                  h('span', { 'data-count': m.count, 'data-decimals': m.decimals, 'data-suffix': m.suffix, text: m.value }),
-                  ' ',
-                  h('span', { className: 'u', text: m.unit })
+                  h('span', { 'data-count': m.count, 'data-decimals': m.decimals, 'data-suffix': m.suffix, text: m.value })
                 ])
               ])
             ))
           ]),
           h('figure', { className: 'cloud-stage', 'data-loop': '', 'data-reveal': '', style: '--i:2' }, [
             h('div', { className: 'cloud-stage__viewport' }, [
+              h('img', {
+                className: 'cloud-fallback-img', id: 'cloud-fallback-img',
+                src: isDarkMode() ? SHARED.cloudFallbackDark : SHARED.cloudFallbackLight,
+                width: SHARED.cloudWidth, height: SHARED.cloudHeight,
+                alt: t.hero.fallbackAlt, fetchpriority: 'high', decoding: 'async'
+              }),
               h('canvas', { className: 'cloud-stage__canvas', id: 'embedding-cloud', role: 'img', 'aria-label': t.hero.canvasAria }),
               svgEl('svg', { class: 'callout-svg', id: 'callout-svg', 'aria-hidden': 'true' }, [
                 svgEl('polyline', { id: 'leader-line-1', fill: 'none', stroke: 'var(--color-rule-2)', 'stroke-width': 1 }),
@@ -230,13 +252,13 @@
               ])
             ]),
             h('figcaption', { className: 'cloud-stage__controls' }, [
-              h('div', { className: 'cloud-layers', role: 'group', 'aria-label': t.hero.clustersAria }, t.hero.clusters.map((cl) =>
-                h('button', { className: 'layer-btn', type: 'button', 'data-cluster': cl.id, 'aria-pressed': String(activeCluster === cl.id) }, [
+              h('div', { className: 'cloud-layers', role: 'group', 'aria-label': t.hero.clustersAria }, t.hero.clusters.map((cl, idx) =>
+                h('button', { className: 'layer-btn', type: 'button', 'data-cluster': cl.id, 'aria-pressed': String(activeCluster === cl.id), tabindex: (activeCluster === cl.id || (activeCluster === 'all' && idx === 0)) ? '0' : undefined }, [
                   h('span', { className: 'layer-btn__swatch', 'aria-hidden': 'true' }),
                   h('span', { text: cl.label })
                 ])
               )),
-              h('button', { className: 'btn btn--quiet', type: 'button', 'data-loop-toggle': '', text: t.ui.pause })
+              h('button', { className: 'btn btn--quiet', type: 'button', 'data-loop-toggle': '', 'aria-pressed': String(!reduceMotion), text: t.ui.pause })
             ])
           ])
         ])
@@ -497,12 +519,8 @@
           ]),
           h('ul', { className: 'footer__links' }, t.nav.map((n) => h('li', {}, h('a', { href: n.href, text: n.label }))))
         ]),
-        h('p', { className: 'footer__credits', 'data-credits': '' }, [
-          h('span', { text: t.ui.footerCreditLabel }),
-          ' ',
-          h('a', { href: SHARED.photoCreditUrl, target: '_blank', rel: 'noopener', text: SHARED.photoCreditAuthor }),
-          ' ',
-          t.ui.footerCreditLicense
+        h('p', { className: 'footer__credits' }, [
+          h('span', { text: `${t.ui.footerUpdatedLabel} ${t.ui.footerUpdatedValue}` })
         ])
       ])
     ]);
@@ -514,12 +532,24 @@
   const wireInteractions = () => {
     const t = DATA[currentLang] || DATA.vi;
 
+    const navWrap = document.querySelector('.nav-wrap');
+    const syncScrollHeader = () => {
+      if (navWrap) navWrap.classList.toggle('is-scrolled', window.scrollY > 36);
+    };
+    syncScrollHeader();
+    window.addEventListener('scroll', syncScrollHeader, { passive: true });
+
     document.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextLang = btn.dataset.setLang;
         if (nextLang === currentLang) return;
         currentLang = nextLang;
         try { localStorage.setItem('portfolio-lang', currentLang); } catch {}
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('lang', currentLang);
+          history.replaceState(null, '', url.toString());
+        } catch {}
         renderPage();
         document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
       });
@@ -538,6 +568,8 @@
         document.querySelectorAll('[data-toggle-mode]').forEach((b) => {
           b.setAttribute('aria-pressed', String(dark));
         });
+        const fbImg = document.getElementById('cloud-fallback-img');
+        if (fbImg) fbImg.src = dark ? SHARED.cloudFallbackDark : SHARED.cloudFallbackLight;
         if (cloudController) cloudController.refreshPalette();
       });
     });
@@ -694,10 +726,44 @@
     initCloud();
   };
 
+  const loadThreeLib = async () => {
+    if (cachedThree) return cachedThree;
+    if (globalThis.THREE) {
+      cachedThree = globalThis.THREE;
+      return cachedThree;
+    }
+    if (location.protocol !== 'file:') {
+      const mod = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+      cachedThree = mod;
+      return cachedThree;
+    }
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Three.js load failed'));
+      document.head.appendChild(s);
+    });
+    cachedThree = globalThis.THREE;
+    return cachedThree;
+  };
+
+  const canUseThreeCloud = () => {
+    if (reduceMotion || window.innerWidth < 768) return false;
+    try {
+      if (navigator.connection && navigator.connection.saveData) return false;
+      if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return false;
+      if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false;
+    } catch {}
+    return true;
+  };
+
   const initCloud = () => {
     const canvas = document.getElementById('embedding-cloud');
     const stage = canvas && canvas.closest('[data-loop]');
     const toggleBtn = stage && stage.querySelector('[data-loop-toggle]');
+    const fallbackImg = document.getElementById('cloud-fallback-img');
     if (!canvas || !stage || !toggleBtn) return;
 
     const calloutPrimary = document.getElementById('callout-primary');
@@ -710,279 +776,6 @@
     const mobPVal = document.getElementById('mob-p-val');
     const mobSName = document.getElementById('mob-s-name');
     const mobSVal = document.getElementById('mob-s-val');
-
-    const ctx = canvas.getContext('2d');
-    let colPaper, colLo, colMid, colHi, colSignal;
-    const readPalette = () => {
-      const s = getComputedStyle(document.documentElement);
-      colPaper = s.getPropertyValue('--color-paper').trim() || '#10141c';
-      colLo = s.getPropertyValue('--point-lo').trim() || '#586980';
-      colMid = s.getPropertyValue('--point-mid').trim() || '#96a5b8';
-      colHi = s.getPropertyValue('--point-hi').trim() || '#f0f5fa';
-      colSignal = s.getPropertyValue('--color-signal').trim() || '#b5f345';
-    };
-    readPalette();
-
-    let seed = 9187;
-    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-6, rand()))) * Math.cos(2 * Math.PI * rand());
-
-    const points = [];
-    for (let i = 0; i < 1050; i++) {
-      const theta = (i / 1050) * Math.PI * 2 + gauss() * 0.05;
-      const r = 0.68 + gauss() * 0.065;
-      points.push({ cluster: 'rag', x: Math.cos(theta) * r - 0.1, y: -0.16 + Math.sin(theta * 2) * 0.1 + gauss() * 0.03, z: Math.sin(theta) * r, weight: rand() });
-    }
-    for (let i = 0; i < 810; i++) {
-      const layer = (i % 3) - 1;
-      const gx = ((i % 27) / 26 - 0.5) * 0.84 + gauss() * 0.01;
-      const gz = ((Math.floor(i / 27) % 10) / 9 - 0.5) * 0.6 + gauss() * 0.01;
-      points.push({ cluster: 'ft', x: gx + 0.3, y: layer * 0.16 + 0.18, z: gz - 0.14, weight: rand() });
-    }
-    for (let i = 0; i < 740; i++) {
-      const u = (rand() - 0.5) * 1.18, v = (rand() - 0.5) * 0.88;
-      points.push({ cluster: 'cv', x: u - 0.06, y: -0.46 + (u * u + v * v) * 0.34, z: v + 0.1, weight: rand() });
-    }
-    for (let i = 0; i < 600; i++) {
-      const u = ((i % 30) / 29 - 0.5) * 1.46, v = (Math.floor(i / 30) / 19 - 0.5) * 1.14;
-      points.push({ cluster: 'web', x: u, y: 0.45 + gauss() * 0.008, z: v, weight: rand() });
-    }
-
-    const satellites = Array.from({ length: 32 }, (_, i) => ({
-      phase: (i / 32) * Math.PI * 2,
-      speed: 0.72 + (i % 4) * 0.24,
-      radius: 0.78 + (i % 5) * 0.085,
-      elev: ((i % 7) - 3) * 0.14
-    }));
-
-    const anchorCoords = {
-      all: { a1: { x: -0.46, y: -0.2, z: 0.44 }, a2: { x: 0.46, y: 0.24, z: -0.22 } },
-      rag: { a1: { x: -0.52, y: -0.22, z: 0.38 }, a2: { x: 0.28, y: -0.14, z: -0.44 } },
-      ft: { a1: { x: 0.16, y: 0.02, z: 0.08 }, a2: { x: 0.56, y: 0.34, z: -0.28 } },
-      cv: { a1: { x: -0.34, y: -0.41, z: 0.28 }, a2: { x: 0.24, y: -0.38, z: -0.14 } }
-    };
-    const cameraTargets = {
-      all: { yawOffset: 0, pitch: 0.36, zoom: 0.56 },
-      rag: { yawOffset: 0.58, pitch: 0.44, zoom: 0.64 },
-      ft: { yawOffset: -0.72, pitch: 0.22, zoom: 0.66 },
-      cv: { yawOffset: 0.2, pitch: 0.72, zoom: 0.64 }
-    };
-
-    let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
-    let camPitch = 0.36, camYaw = 0, camZoom = 0.56;
-    let pointerX = -999, pointerY = -999;
-    let ripple = 0, rippleX = 0, rippleY = 0;
-    let angle = 0.58, sweep = 0.24, sweep2 = 0.76, pulsePhase = 0, orbitTime = 0;
-    let lastTs = performance.now();
-    let rafId = null;
-    const loopState = { seen: true, hover: false, focus: false, held: reduceMotion };
-
-    const resize = () => {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener('resize', () => { resize(); drawFrame(); });
-
-    const projectPoint = (p, cosY, sinY, cosX, sinX, scale, w, h) => {
-      const x1 = p.x * cosY - p.z * sinY;
-      const z1 = p.x * sinY + p.z * cosY;
-      const y2 = p.y * cosX - z1 * sinX;
-      const z2 = p.y * sinX + z1 * cosX;
-      const persp = 2.5 / (2.5 - z2);
-      return { x1, sx: w * 0.5 + x1 * scale * persp, sy: h * 0.5 + y2 * scale * persp, z2, persp };
-    };
-
-    const drawFrame = () => {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!w || !h) return;
-      ctx.fillStyle = colPaper;
-      ctx.fillRect(0, 0, w, h);
-
-      const cosY = Math.cos(angle + camYaw + tiltY);
-      const sinY = Math.sin(angle + camYaw + tiltY);
-      const waveX = Math.sin(orbitTime * 0.65) * 0.08;
-      const cosX = Math.cos(camPitch + tiltX + waveX);
-      const sinX = Math.sin(camPitch + tiltX + waveX);
-      const scale = Math.min(w, h) * camZoom;
-      const sweepX = -1.2 + sweep * 2.4;
-      const sweep2Z = -1.2 + sweep2 * 2.4;
-
-      const projected = [];
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        const pr = projectPoint(p, cosY, sinY, cosX, sinX, scale, w, h);
-        if (!reduceMotion && pointerX > 0) {
-          const dx = pr.sx - pointerX, dy = pr.sy - pointerY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 120 && dist > 1) {
-            const force = (1 - dist / 120) * 22;
-            pr.sx += (dx / dist) * force;
-            pr.sy += (dy / dist) * force;
-            pr.nearCursor = force > 4.5;
-          }
-        }
-        if (!reduceMotion && ripple > 0.01) {
-          const rdist = Math.hypot(pr.sx - rippleX, pr.sy - rippleY);
-          const wave = Math.abs(rdist - (1 - ripple) * 340);
-          if (wave < 34) {
-            const push = (1 - wave / 34) * ripple * 24;
-            pr.sx += ((pr.sx - rippleX) / (rdist || 1)) * push;
-            pr.sy += ((pr.sy - rippleY) / (rdist || 1)) * push;
-            pr.inRipple = true;
-          }
-        }
-        projected.push({
-          ...pr,
-          isMatch: activeCluster !== 'all' && p.cluster === activeCluster,
-          inSweep: Math.abs(pr.x1 - sweepX) < 0.16,
-          inSweep2: Math.abs(pr.z2 - sweep2Z) < 0.18,
-          weight: p.weight, y: p.y
-        });
-      }
-
-      if (!reduceMotion) {
-        satellites.forEach((sat) => {
-          const tNow = sat.phase + orbitTime * sat.speed;
-          for (let tail = 0; tail < 5; tail++) {
-            const tv = tNow - tail * 0.085;
-            const pr = projectPoint({ x: Math.cos(tv) * sat.radius, y: sat.elev + Math.sin(tv * 2) * 0.06, z: Math.sin(tv) * sat.radius }, cosY, sinY, cosX, sinX, scale, w, h);
-            projected.push({ ...pr, isSat: true, tail, weight: 0.9, y: sat.elev });
-          }
-        });
-      }
-
-      projected.sort((a, b) => a.z2 - b.z2);
-      for (let i = 0; i < projected.length; i++) {
-        const pt = projected[i];
-        const r = pt.isSat ? Math.max(0.8, (2.4 - pt.tail * 0.36) * pt.persp) : Math.max(1.0, (1.2 + pt.weight * 0.85) * pt.persp * 0.72);
-        let alpha = 0.28 + (pt.z2 + 1) * 0.34;
-        let color = pt.y < 0 ? colMid : colLo;
-        if (pt.isSat) { color = colSignal; alpha = Math.max(0.14, 0.96 - pt.tail * 0.18); }
-        else if (pt.inRipple || pt.nearCursor) { color = colSignal; alpha = 0.98; }
-        else if (activeCluster !== 'all') {
-          if (pt.isMatch) { color = pt.inSweep ? colHi : colSignal; alpha = 0.96; }
-          else alpha *= 0.18;
-        } else if (pt.inSweep) { color = colSignal; alpha = 0.96; }
-        else if (pt.inSweep2) { color = colHi; alpha = 0.9; }
-
-        ctx.globalAlpha = Math.max(0.08, Math.min(1, alpha));
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, (pt.isMatch || pt.inRipple || pt.inSweep) ? r * 1.38 : r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      const anchors = anchorCoords[activeCluster] || anchorCoords.all;
-      const p1 = projectPoint(anchors.a1, cosY, sinY, cosX, sinX, scale, w, h);
-      const p2 = projectPoint(anchors.a2, cosY, sinY, cosX, sinX, scale, w, h);
-      const vr = canvas.getBoundingClientRect();
-
-      if (!reduceMotion && !loopState.held) {
-        ctx.lineWidth = 1.2;
-        ctx.strokeStyle = colMid;
-        ctx.globalAlpha = 0.45 + Math.sin(pulsePhase) * 0.25;
-        ctx.beginPath();
-        ctx.arc(p1.sx, p1.sy, 5.5 + Math.sin(pulsePhase) * 4, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = colSignal;
-        ctx.globalAlpha = 0.55 + Math.cos(pulsePhase) * 0.3;
-        ctx.beginPath();
-        ctx.arc(p2.sx, p2.sy, 7 + Math.cos(pulsePhase * 1.25) * 4.5, 0, Math.PI * 2);
-        ctx.stroke();
-
-        if (ripple > 0.05) {
-          ctx.strokeStyle = colSignal;
-          ctx.globalAlpha = ripple * 0.7;
-          ctx.beginPath();
-          ctx.arc(rippleX, rippleY, (1 - ripple) * 340, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      if (line1 && dot1 && calloutPrimary) {
-        const r1 = calloutPrimary.getBoundingClientRect();
-        const xStart = (r1.right - vr.left) + 4, yStart = r1.bottom - vr.top;
-        const xElbow = Math.max(xStart + 22, p1.sx - 22);
-        line1.setAttribute('points', `${xStart.toFixed(1)},${yStart.toFixed(1)} ${xElbow.toFixed(1)},${yStart.toFixed(1)} ${p1.sx.toFixed(1)},${p1.sy.toFixed(1)}`);
-        dot1.setAttribute('cx', p1.sx.toFixed(1));
-        dot1.setAttribute('cy', p1.sy.toFixed(1));
-      }
-      if (line2 && dot2 && calloutSecondary) {
-        const r2 = calloutSecondary.getBoundingClientRect();
-        const xStart = (r2.left - vr.left) - 4, yStart = r2.bottom - vr.top;
-        const xElbow = Math.min(xStart - 22, p2.sx + 22);
-        line2.setAttribute('points', `${xStart.toFixed(1)},${yStart.toFixed(1)} ${xElbow.toFixed(1)},${yStart.toFixed(1)} ${p2.sx.toFixed(1)},${p2.sy.toFixed(1)}`);
-        dot2.setAttribute('cx', p2.sx.toFixed(1));
-        dot2.setAttribute('cy', p2.sy.toFixed(1));
-      }
-    };
-
-    const tick = (now) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-      const shouldRun = loopState.seen && !loopState.held;
-      if (shouldRun) {
-        angle += dt * ((Math.PI * 2) / 20);
-        orbitTime += dt;
-        pulsePhase += dt * 4.2;
-        if (!loopState.hover && !loopState.focus) {
-          sweep = (sweep + dt / 3.6) % 1;
-          sweep2 = (sweep2 + dt / 5.2) % 1;
-        }
-        const target = cameraTargets[activeCluster] || cameraTargets.all;
-        camYaw += (target.yawOffset - camYaw) * 0.1;
-        camPitch += (target.pitch - camPitch) * 0.1;
-        camZoom += (target.zoom - camZoom) * 0.1;
-        tiltX += (targetTiltX - tiltX) * 0.14;
-        tiltY += (targetTiltY - tiltY) * 0.14;
-        if (ripple > 0) ripple = Math.max(0, ripple - dt * 1.25);
-        drawFrame();
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
-        drawFrame();
-      }
-    };
-
-    const syncLoop = () => {
-      const run = loopState.seen && !loopState.held;
-      stage.classList.toggle('is-running', run);
-      const dict = DATA[currentLang].ui;
-      toggleBtn.textContent = loopState.held ? dict.play : dict.pause;
-      toggleBtn.setAttribute('aria-pressed', String(!loopState.held));
-      if (run && !rafId) { lastTs = performance.now(); rafId = requestAnimationFrame(tick); }
-      else if (!run && rafId) { cancelAnimationFrame(rafId); rafId = null; drawFrame(); }
-    };
-
-    toggleBtn.addEventListener('click', () => { loopState.held = !loopState.held; syncLoop(); });
-    canvas.addEventListener('pointermove', (e) => {
-      if (reduceMotion) return;
-      const rect = canvas.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerY = e.clientY - rect.top;
-      targetTiltY = (pointerX / rect.width - 0.5) * 0.8;
-      targetTiltX = (pointerY / rect.height - 0.5) * 0.5;
-    });
-    canvas.addEventListener('pointerdown', (e) => {
-      if (reduceMotion) return;
-      const rect = canvas.getBoundingClientRect();
-      rippleX = e.clientX - rect.left;
-      rippleY = e.clientY - rect.top;
-      ripple = 1;
-    });
-    stage.addEventListener('pointerleave', () => { pointerX = -999; pointerY = -999; targetTiltX = 0; targetTiltY = 0; });
-    [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]]
-      .forEach(([evt, key, val]) => stage.addEventListener(evt, () => { loopState[key] = val; }));
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { loopState.seen = e.isIntersecting; syncLoop(); }).observe(stage);
-    }
 
     const updateCallouts = () => {
       const langMap = DATA[currentLang].hero.callouts;
@@ -1001,39 +794,327 @@
       if (mobSVal) mobSVal.textContent = c.sVal;
     };
 
-    document.querySelectorAll('[data-cluster]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCluster = btn.dataset.cluster;
-        document.querySelectorAll('[data-cluster]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        updateCallouts();
-        if (!reduceMotion) {
-          const rect = canvas.getBoundingClientRect();
-          rippleX = rect.width * 0.5;
-          rippleY = rect.height * 0.5;
-          ripple = 1;
-          [calloutPrimary, calloutSecondary].forEach((c) => {
-            if (!c) return;
-            c.classList.remove('is-flash');
-            void c.offsetWidth;
-            c.classList.add('is-flash');
-          });
-          [line1, line2].forEach((ln) => {
-            if (!ln) return;
-            ln.style.strokeDashoffset = '260';
-            requestAnimationFrame(() => { ln.style.strokeDashoffset = '0'; });
-          });
+    const clusterBtns = [...document.querySelectorAll('[data-cluster]')];
+    const activateCluster = (btn) => {
+      activeCluster = btn.dataset.cluster;
+      clusterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      updateCallouts();
+      if (!reduceMotion && cloudController && cloudController.onCluster) {
+        cloudController.onCluster();
+      }
+      if (!reduceMotion) {
+        [calloutPrimary, calloutSecondary].forEach((c) => {
+          if (!c) return;
+          c.classList.remove('is-flash');
+          void c.offsetWidth;
+          c.classList.add('is-flash');
+        });
+        [line1, line2].forEach((ln) => {
+          if (!ln) return;
+          ln.style.strokeDashoffset = '260';
+          requestAnimationFrame(() => { ln.style.strokeDashoffset = '0'; });
+        });
+      }
+    };
+    clusterBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateCluster(btn));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % clusterBtns.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + clusterBtns.length) % clusterBtns.length;
+        if (next >= 0) {
+          e.preventDefault();
+          activateCluster(clusterBtns[next]);
+          clusterBtns[next].focus();
         }
-        drawFrame();
       });
     });
 
-    cloudController = {
-      refreshPalette: () => { readPalette(); drawFrame(); },
-      setReduced: (rm) => { loopState.held = rm; syncLoop(); }
+    if (!canUseThreeCloud()) {
+      updateCallouts();
+      if (fallbackImg) fallbackImg.classList.remove('is-hidden');
+      return;
+    }
+
+    let initialized = false;
+    let disposed = false;
+
+    const startThree = async () => {
+      if (initialized || disposed) return;
+      initialized = true;
+      let THREE;
+      try {
+        THREE = await loadThreeLib();
+        if (!THREE || disposed) return;
+      } catch {
+        if (fallbackImg) fallbackImg.classList.remove('is-hidden');
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+      } catch {
+        if (fallbackImg) fallbackImg.classList.remove('is-hidden');
+        return;
+      }
+
+      if (fallbackImg) fallbackImg.classList.add('is-hidden');
+
+      const readPalette = () => {
+        const s = getComputedStyle(document.documentElement);
+        return {
+          lo: new THREE.Color(s.getPropertyValue('--point-lo').trim() || '#B5AEA0'),
+          mid: new THREE.Color(s.getPropertyValue('--point-mid').trim() || '#555E61'),
+          hi: new THREE.Color(s.getPropertyValue('--point-hi').trim() || '#161A1B'),
+          sig: new THREE.Color(s.getPropertyValue('--color-signal').trim() || '#0C6F73')
+        };
+      };
+      let pal = readPalette();
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 20);
+      camera.position.set(0, 0.45, 3.25);
+
+      const dotTex = (() => {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        const g = c.getContext('2d');
+        g.fillStyle = '#ffffff';
+        g.beginPath(); g.arc(16, 16, 13, 0, Math.PI * 2); g.fill();
+        const tx = new THREE.CanvasTexture(c);
+        return tx;
+      })();
+
+      let seed = 9187;
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-6, rand()))) * Math.cos(2 * Math.PI * rand());
+
+      const meta = [];
+      for (let i = 0; i < 1050; i++) {
+        const th = (i / 1050) * Math.PI * 2 + gauss() * 0.05, r = 0.68 + gauss() * 0.065;
+        meta.push({ cl: 'rag', x: Math.cos(th) * r - 0.1, y: -0.16 + Math.sin(th * 2) * 0.1 + gauss() * 0.03, z: Math.sin(th) * r });
+      }
+      for (let i = 0; i < 810; i++) {
+        const l = (i % 3) - 1, gx = ((i % 27) / 26 - 0.5) * 0.84 + gauss() * 0.01, gz = ((Math.floor(i / 27) % 10) / 9 - 0.5) * 0.6 + gauss() * 0.01;
+        meta.push({ cl: 'ft', x: gx + 0.3, y: l * 0.16 + 0.18, z: gz - 0.14 });
+      }
+      for (let i = 0; i < 740; i++) {
+        const u = (rand() - 0.5) * 1.18, v = (rand() - 0.5) * 0.88;
+        meta.push({ cl: 'cv', x: u - 0.06, y: -0.46 + (u * u + v * v) * 0.34, z: v + 0.1 });
+      }
+      for (let i = 0; i < 600; i++) {
+        const u = ((i % 30) / 29 - 0.5) * 1.46, v = (Math.floor(i / 30) / 19 - 0.5) * 1.14;
+        meta.push({ cl: 'web', x: u, y: 0.45 + gauss() * 0.008, z: v });
+      }
+
+      const N = meta.length;
+      const basePos = new Float32Array(N * 3);
+      const posArr = new Float32Array(N * 3);
+      const colArr = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        basePos[i * 3] = meta[i].x; basePos[i * 3 + 1] = -meta[i].y; basePos[i * 3 + 2] = meta[i].z;
+        posArr[i * 3] = basePos[i * 3]; posArr[i * 3 + 1] = basePos[i * 3 + 1]; posArr[i * 3 + 2] = basePos[i * 3 + 2];
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      geom.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+      const mat = new THREE.PointsMaterial({ size: 0.038, vertexColors: true, map: dotTex, transparent: true, alphaTest: 0.3, sizeAttenuation: true });
+      const cloudGroup = new THREE.Group();
+      const cloudMesh = new THREE.Points(geom, mat);
+      cloudGroup.add(cloudMesh);
+      scene.add(cloudGroup);
+
+      const satN = 32;
+      const satPos = new Float32Array(satN * 3);
+      const satData = Array.from({ length: satN }, (_, i) => ({
+        phase: (i / satN) * Math.PI * 2, speed: 0.72 + (i % 4) * 0.24, radius: 0.8 + (i % 5) * 0.085, elev: ((i % 7) - 3) * 0.14
+      }));
+      const satGeom = new THREE.BufferGeometry();
+      satGeom.setAttribute('position', new THREE.BufferAttribute(satPos, 3));
+      const satMat = new THREE.PointsMaterial({ size: 0.056, color: pal.sig, map: dotTex, transparent: true, alphaTest: 0.3, sizeAttenuation: true });
+      const satMesh = new THREE.Points(satGeom, satMat);
+      cloudGroup.add(satMesh);
+
+      const anchorCoords = {
+        all: { a1: new THREE.Vector3(-0.46, 0.2, 0.44), a2: new THREE.Vector3(0.46, -0.24, -0.22) },
+        rag: { a1: new THREE.Vector3(-0.52, 0.22, 0.38), a2: new THREE.Vector3(0.28, 0.14, -0.44) },
+        ft: { a1: new THREE.Vector3(0.16, -0.02, 0.08), a2: new THREE.Vector3(0.56, -0.34, -0.28) },
+        cv: { a1: new THREE.Vector3(-0.34, 0.41, 0.28), a2: new THREE.Vector3(0.24, 0.38, -0.14) }
+      };
+      const cameraTargets = {
+        all: { yaw: 0.58, pitch: 0.24, zoom: 3.1 },
+        rag: { yaw: 1.16, pitch: 0.32, zoom: 2.75 },
+        ft: { yaw: -0.14, pitch: 0.14, zoom: 2.7 },
+        cv: { yaw: 0.78, pitch: 0.58, zoom: 2.75 }
+      };
+
+      const recolor = (sweepX) => {
+        for (let i = 0; i < N; i++) {
+          const m = meta[i], x = posArr[i * 3];
+          let c = m.y < 0 ? pal.mid : pal.lo;
+          if (activeCluster !== 'all') c = m.cl === activeCluster ? pal.sig : pal.lo;
+          else if (Math.abs(x - sweepX) < 0.18) c = pal.sig;
+          colArr[i * 3] = c.r; colArr[i * 3 + 1] = c.g; colArr[i * 3 + 2] = c.b;
+        }
+        geom.attributes.color.needsUpdate = true;
+      };
+      recolor(-0.4);
+
+      const resizeRenderer = () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resizeRenderer();
+      window.addEventListener('resize', resizeRenderer);
+
+      let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+      let camZ = 3.1, curYaw = 0.58, curPitch = 0.24;
+      let ripple = 0, sweep = 0.24, orbitTime = 0, rafId = null, lastTs = performance.now();
+      const loopState = { seen: true, hover: false, focus: false, held: reduceMotion };
+
+      const syncCalloutLines = () => {
+        const vr = canvas.getBoundingClientRect();
+        if (!vr.width || !vr.height) return;
+        const anchors = anchorCoords[activeCluster] || anchorCoords.all;
+        const proj = (vec) => {
+          const v = vec.clone().applyMatrix4(cloudGroup.matrixWorld).project(camera);
+          return { sx: (v.x * 0.5 + 0.5) * vr.width, sy: (-v.y * 0.5 + 0.5) * vr.height };
+        };
+        const p1 = proj(anchors.a1), p2 = proj(anchors.a2);
+        if (line1 && dot1 && calloutPrimary) {
+          const r1 = calloutPrimary.getBoundingClientRect();
+          const xs = (r1.right - vr.left) + 4, ys = r1.bottom - vr.top, xe = Math.max(xs + 22, p1.sx - 22);
+          line1.setAttribute('points', `${xs.toFixed(1)},${ys.toFixed(1)} ${xe.toFixed(1)},${ys.toFixed(1)} ${p1.sx.toFixed(1)},${p1.sy.toFixed(1)}`);
+          dot1.setAttribute('cx', p1.sx.toFixed(1)); dot1.setAttribute('cy', p1.sy.toFixed(1));
+        }
+        if (line2 && dot2 && calloutSecondary) {
+          const r2 = calloutSecondary.getBoundingClientRect();
+          const xs = (r2.left - vr.left) - 4, ys = r2.bottom - vr.top, xe = Math.min(xs - 22, p2.sx + 22);
+          line2.setAttribute('points', `${xs.toFixed(1)},${ys.toFixed(1)} ${xe.toFixed(1)},${ys.toFixed(1)} ${p2.sx.toFixed(1)},${p2.sy.toFixed(1)}`);
+          dot2.setAttribute('cx', p2.sx.toFixed(1)); dot2.setAttribute('cy', p2.sy.toFixed(1));
+        }
+      };
+
+      const drawOnce = () => {
+        cloudGroup.updateMatrixWorld();
+        renderer.render(scene, camera);
+        syncCalloutLines();
+      };
+
+      const tick = (now) => {
+        if (disposed) return;
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        const shouldRun = loopState.seen && !loopState.held && !reduceMotion;
+        if (shouldRun) {
+          orbitTime += dt;
+          if (!loopState.hover && !loopState.focus) sweep = (sweep + dt / 3.8) % 1;
+          const tg = cameraTargets[activeCluster] || cameraTargets.all;
+          curYaw += (tg.yaw - curYaw) * 0.08 + dt * 0.28;
+          curPitch += (tg.pitch - curPitch) * 0.08;
+          camZ += (tg.zoom - camZ) * 0.08;
+          tiltX += (targetTiltX - tiltX) * 0.12;
+          tiltY += (targetTiltY - tiltY) * 0.12;
+
+          cloudGroup.rotation.y = curYaw + tiltY;
+          cloudGroup.rotation.x = curPitch + tiltX + Math.sin(orbitTime * 0.6) * 0.06;
+          camera.position.z = camZ;
+
+          if (ripple > 0.01) {
+            ripple = Math.max(0, ripple - dt * 1.4);
+            const amp = Math.sin(ripple * Math.PI) * 0.09;
+            for (let i = 0; i < N; i++) {
+              posArr[i * 3] = basePos[i * 3] * (1 + amp);
+              posArr[i * 3 + 1] = basePos[i * 3 + 1] * (1 + amp);
+              posArr[i * 3 + 2] = basePos[i * 3 + 2] * (1 + amp);
+            }
+            geom.attributes.position.needsUpdate = true;
+          }
+          for (let s = 0; s < satN; s++) {
+            const st = satData[s], ang = st.phase + orbitTime * st.speed;
+            satPos[s * 3] = Math.cos(ang) * st.radius;
+            satPos[s * 3 + 1] = -st.elev + Math.sin(ang * 2) * 0.06;
+            satPos[s * 3 + 2] = Math.sin(ang) * st.radius;
+          }
+          satGeom.attributes.position.needsUpdate = true;
+          recolor(-1.2 + sweep * 2.4);
+          drawOnce();
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+          drawOnce();
+        }
+      };
+
+      const syncLoop = () => {
+        const run = loopState.seen && !loopState.held && !reduceMotion;
+        stage.classList.toggle('is-running', run);
+        const dict = DATA[currentLang].ui;
+        toggleBtn.textContent = loopState.held ? dict.play : dict.pause;
+        toggleBtn.setAttribute('aria-pressed', String(!loopState.held));
+        if (run && !rafId) { lastTs = performance.now(); rafId = requestAnimationFrame(tick); }
+        else if (!run && rafId) { cancelAnimationFrame(rafId); rafId = null; drawOnce(); }
+      };
+
+      toggleBtn.addEventListener('click', () => { loopState.held = !loopState.held; syncLoop(); });
+      canvas.addEventListener('pointermove', (e) => {
+        if (reduceMotion) return;
+        const rect = canvas.getBoundingClientRect();
+        targetTiltY = (e.clientX - rect.left) / rect.width * 0.6 - 0.3;
+        targetTiltX = (e.clientY - rect.top) / rect.height * 0.4 - 0.2;
+      });
+      canvas.addEventListener('pointerdown', () => { if (!reduceMotion) ripple = 1; });
+      stage.addEventListener('pointerleave', () => { targetTiltX = 0; targetTiltY = 0; });
+      [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]]
+        .forEach(([evt, key, val]) => stage.addEventListener(evt, () => { loopState[key] = val; }));
+
+      cloudController = {
+        refreshPalette: () => {
+          pal = readPalette();
+          satMat.color.copy(pal.sig);
+          recolor(-1.2 + sweep * 2.4);
+          drawOnce();
+        },
+        setReduced: (rm) => {
+          loopState.held = rm;
+          syncLoop();
+          if (fallbackImg) fallbackImg.classList.toggle('is-hidden', !rm && initialized);
+        },
+        onCluster: () => {
+          ripple = 0.85;
+          recolor(-1.2 + sweep * 2.4);
+          drawOnce();
+        },
+        dispose: () => {
+          disposed = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          window.removeEventListener('resize', resizeRenderer);
+          geom.dispose(); mat.dispose(); satGeom.dispose(); satMat.dispose(); dotTex.dispose();
+          renderer.dispose();
+        }
+      };
+
+      drawOnce();
+      syncLoop();
     };
 
-    drawFrame();
-    syncLoop();
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          startThree();
+          obs.disconnect();
+        }
+      }, { rootMargin: '80px' });
+      obs.observe(stage);
+    } else {
+      startThree();
+    }
   };
 
   reduceQuery.addEventListener('change', (e) => {
