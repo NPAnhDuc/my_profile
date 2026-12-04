@@ -398,43 +398,31 @@
       ])
     ]);
 
-    // 3. Repos
+    // 3. Curated Featured Repositories (5 project-aligned cards)
     const reposSection = h('section', { className: 'sec--band', id: 'repos', 'aria-labelledby': 'repos-title' }, [
       h('div', { className: 'container' }, [
         h('div', { className: 'sec__head sec__head--stack', 'data-reveal': '', style: '--i:0' }, [
           h('h2', { id: 'repos-title', text: t.repos.heading }),
-          h('p', { className: 'lead', text: SHARED.githubHandle })
+          h('p', { className: 'lead', text: t.repos.lead })
         ]),
-        h('div', { className: 'repo-controls', 'data-switch': 'repos', 'data-reveal': '', style: '--i:1' }, [
-          h('div', { className: 'cloud-layers', role: 'tablist', 'aria-label': t.repos.tabsAria }, t.repos.groups.map((grp, i) =>
-            h('button', {
-              className: 'layer-btn', type: 'button', role: 'tab',
-              'aria-selected': String(i === activeRepoIdx), 'aria-controls': grp.panelId,
-              id: grp.id, tabindex: i === activeRepoIdx ? undefined : '-1'
-            }, [
-              h('span', { className: 'layer-btn__swatch', 'aria-hidden': 'true' }),
-              h('span', { text: grp.label })
-            ])
-          )),
-          h('a', { className: 'btn btn--line btn--quiet', href: SHARED.githubReposUrl, target: '_blank', rel: 'noopener', text: t.ui.openGithub })
-        ]),
-        ...t.repos.groups.map((grp, i) =>
-          h('div', { role: 'tabpanel', id: grp.panelId, 'aria-labelledby': grp.id, hidden: i !== activeRepoIdx }, [
-            h('div', { className: 'repo-table-wrap' }, [
-              h('table', { className: 'repo-table' }, [
-                h('thead', {}, h('tr', {}, t.repos.columns.map((c) => h('th', { scope: 'col', text: c })))),
-                h('tbody', {}, grp.rows.map((r) =>
-                  h('tr', {}, [
-                    h('td', { className: 'repo-name' }, h('a', { href: r.url, target: '_blank', rel: 'noopener', text: r.name })),
-                    h('td', { text: r.purpose }),
-                    h('td', { text: r.stack }),
-                    h('td', { className: `repo-vis${r.priv ? ' repo-vis--private' : ''}`, text: r.vis })
-                  ])
-                ))
-              ])
+        h('div', { className: 'repo-cards', 'data-reveal': '', style: '--i:1' }, t.repos.items.map((r, idx) =>
+          h('article', { className: `repo-card${idx === 0 ? ' repo-card--lead' : ''}` }, [
+            h('div', {}, [
+              h('div', { className: 'repo-card__head' }, [
+                h('h3', { className: 'repo-card__name', text: r.name }),
+                h('span', { className: 'repo-card__vis', text: r.vis })
+              ]),
+              h('p', { className: 'repo-card__desc', text: r.desc })
+            ]),
+            h('div', { className: 'repo-card__foot' }, [
+              h('span', { className: 'repo-card__lang', text: r.lang }),
+              r.url ? h('a', { className: 'btn btn--line btn--quiet', href: r.url, target: '_blank', rel: 'noopener', text: t.repos.openLabel }) : null
             ])
           ])
-        )
+        )),
+        h('div', { className: 'repo-cta-row', 'data-reveal': '', style: '--i:2' }, [
+          h('a', { className: 'btn btn--line', href: SHARED.githubReposUrl, target: '_blank', rel: 'noopener', text: t.repos.ctaAll })
+        ])
       ])
     ]);
 

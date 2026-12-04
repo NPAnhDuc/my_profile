@@ -308,32 +308,46 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     repos: {
-      heading: '3. Dự án trên GitHub',
-      lead: 'github.com/NPAnhDuc',
-      tabsAria: 'Nhóm repository GitHub',
-      columns: ['Repository', 'Chức năng', 'Công nghệ', 'Trạng thái'],
-      groups: [
+      heading: '3. Repo tiêu biểu',
+      lead: 'Chỉ giữ mã nguồn gắn trực tiếp với 5 dự án AI & Web trọng tâm (cấu hình tĩnh trong data.js, không gọi GitHub API).',
+      ctaAll: 'Xem tất cả trên GitHub',
+      openLabel: 'Mở repo',
+      privateNote: 'Private',
+      items: [
         {
-          id: 'repo-t1', panelId: 'repo-g1', label: 'AI và Web (6)',
-          rows: [
-            { name: 'webshop', url: 'https://github.com/NPAnhDuc/webshop', purpose: 'Sàn bán PC TechStore', stack: 'React, TypeScript, Express', vis: 'Public', priv: false },
-            { name: 'Tool-English', url: 'https://github.com/NPAnhDuc/Tool-English', purpose: 'Web luyện nói FluentLoop', stack: 'Next.js, Kokoro TTS', vis: 'Private', priv: true },
-            { name: 'Bai_TH_KTDL', url: 'https://github.com/NPAnhDuc/Bai_TH_KTDL', purpose: 'Thực hành Khai thác dữ liệu', stack: 'Python, TensorFlow', vis: 'Public', priv: false },
-            { name: 'music_recommend', url: 'https://github.com/NPAnhDuc/music_recommend', purpose: 'Gợi ý bài hát TF-IDF', stack: 'Jupyter, Streamlit', vis: 'Public', priv: false },
-            { name: 'car_recommed', url: 'https://github.com/NPAnhDuc/car_recommed', purpose: 'Gợi ý xe hơi cosine', stack: 'Jupyter, Scikit-learn', vis: 'Public', priv: false },
-            { name: 'nodel-cho-be-iu', url: 'https://github.com/NPAnhDuc/nodel-cho-be-iu', purpose: 'Giáng sinh 3D cử chỉ tay', stack: 'Three.js, MediaPipe', vis: 'Public', priv: false }
-          ]
+          name: 'Tool-English (FluentLoop)',
+          desc: 'Trợ lý luyện nói Next.js chạy Whisper STT, Grammar RAG, Qwen3-1.7B QLoRA và Kokoro TTS.',
+          lang: 'TypeScript / Next.js',
+          vis: 'Private (xem khi trao đổi)',
+          url: ''
         },
         {
-          id: 'repo-t2', panelId: 'repo-g2', label: 'Kiểm thử (6)',
-          rows: [
-            { name: 'Create_testcase', url: 'https://github.com/NPAnhDuc/Create_testcase', purpose: 'Sinh test case từ CAN', stack: 'Python, Tkinter', vis: 'Private', priv: true },
-            { name: 'Tool_export_csv', url: 'https://github.com/NPAnhDuc/Tool_export_csv', purpose: 'Xuất log QAuto ra Excel', stack: 'Python, PowerShell', vis: 'Private', priv: true },
-            { name: 'do-tuong-dong-comparator', url: 'https://github.com/NPAnhDuc/do-tuong-dong-comparator', purpose: 'So sánh test plan VF6', stack: 'Streamlit, gspread', vis: 'Public', priv: false },
-            { name: 'Tool_clean_data', url: 'https://github.com/NPAnhDuc/Tool_clean_data', purpose: 'Chuẩn hóa Excel kiểm thử', stack: 'Python, Pandas', vis: 'Public', priv: false },
-            { name: 'Do_Tuong_Dong', url: 'https://github.com/NPAnhDuc/Do_Tuong_Dong', purpose: 'Kho khởi tạo đo tương đồng', stack: 'Chưa có commit', vis: 'Public', priv: false },
-            { name: 'desktop-tutorial', url: 'https://github.com/NPAnhDuc/desktop-tutorial', purpose: 'Làm quen GitHub Desktop', stack: 'Markdown', vis: 'Private', priv: true }
-          ]
+          name: 'webshop (TechStore)',
+          desc: 'Sàn bán PC full-stack React 18, TypeScript, Express API, cổng quản trị 11 module và Docker CI/CD.',
+          lang: 'TypeScript / React',
+          vis: 'Public',
+          url: 'https://github.com/NPAnhDuc/webshop'
+        },
+        {
+          name: 'phone-store-assistant',
+          desc: 'Trợ lý bán hàng đa lượt điều phối qua LangGraph với tool tra giá, tồn kho và RAG chính sách.',
+          lang: 'Python / LangGraph',
+          vis: '[thêm repo nếu public]',
+          url: ''
+        },
+        {
+          name: 'yolo-hand-xray',
+          desc: 'Huấn luyện YOLO kết hợp tiền xử lý OpenCV phát hiện khớp ngón tay trên phim X-quang.',
+          lang: 'Python / PyTorch',
+          vis: '[thêm repo nếu public]',
+          url: ''
+        },
+        {
+          name: 'fundus-retinopathy-ensemble',
+          desc: 'Ensemble soft-voting Swin-T và ResNet50 phân loại 5 mức bệnh võng mạc trên 5 bộ dữ liệu gộp.',
+          lang: 'Python / PyTorch',
+          vis: '[thêm repo nếu public]',
+          url: ''
         }
       ]
     },
@@ -670,32 +684,46 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     repos: {
-      heading: '3. GitHub Projects',
-      lead: 'github.com/NPAnhDuc',
-      tabsAria: 'GitHub repository categories',
-      columns: ['Repository', 'Purpose', 'Stack', 'Visibility'],
-      groups: [
+      heading: '3. Featured Repositories',
+      lead: 'Curated repositories aligned with the 5 core engineering projects (configured locally in data.js, zero runtime API calls).',
+      ctaAll: 'View all on GitHub',
+      openLabel: 'Open repo',
+      privateNote: 'Private',
+      items: [
         {
-          id: 'repo-t1', panelId: 'repo-g1', label: 'AI and Web (6)',
-          rows: [
-            { name: 'webshop', url: 'https://github.com/NPAnhDuc/webshop', purpose: 'TechStore PC e-commerce', stack: 'React, TypeScript, Express', vis: 'Public', priv: false },
-            { name: 'Tool-English', url: 'https://github.com/NPAnhDuc/Tool-English', purpose: 'FluentLoop browser TTS practice', stack: 'Next.js, Kokoro TTS', vis: 'Private', priv: true },
-            { name: 'Bai_TH_KTDL', url: 'https://github.com/NPAnhDuc/Bai_TH_KTDL', purpose: 'Data mining labs: Apriori to CNN', stack: 'Python, TensorFlow', vis: 'Public', priv: false },
-            { name: 'music_recommend', url: 'https://github.com/NPAnhDuc/music_recommend', purpose: 'TF-IDF song recommendation', stack: 'Jupyter, Streamlit', vis: 'Public', priv: false },
-            { name: 'car_recommed', url: 'https://github.com/NPAnhDuc/car_recommed', purpose: 'Cosine car recommender', stack: 'Jupyter, Scikit-learn', vis: 'Public', priv: false },
-            { name: 'nodel-cho-be-iu', url: 'https://github.com/NPAnhDuc/nodel-cho-be-iu', purpose: '3D hand-tracked Christmas scene', stack: 'Three.js, MediaPipe', vis: 'Public', priv: false }
-          ]
+          name: 'Tool-English (FluentLoop)',
+          desc: 'Next.js speaking assistant with browser Whisper STT, Grammar RAG, QLoRA Qwen3-1.7B, and Kokoro TTS.',
+          lang: 'TypeScript / Next.js',
+          vis: 'Private (access on request)',
+          url: ''
         },
         {
-          id: 'repo-t2', panelId: 'repo-g2', label: 'Testing (6)',
-          rows: [
-            { name: 'Create_testcase', url: 'https://github.com/NPAnhDuc/Create_testcase', purpose: 'Rule-based CAN test generator', stack: 'Python, Tkinter', vis: 'Private', priv: true },
-            { name: 'Tool_export_csv', url: 'https://github.com/NPAnhDuc/Tool_export_csv', purpose: 'Windows .exe QAuto log reporter', stack: 'Python, PowerShell', vis: 'Private', priv: true },
-            { name: 'do-tuong-dong-comparator', url: 'https://github.com/NPAnhDuc/do-tuong-dong-comparator', purpose: 'VF6 test plan comparator', stack: 'Streamlit, gspread', vis: 'Public', priv: false },
-            { name: 'Tool_clean_data', url: 'https://github.com/NPAnhDuc/Tool_clean_data', purpose: 'Streamlit Excel ID cleaner', stack: 'Python, Pandas', vis: 'Public', priv: false },
-            { name: 'Do_Tuong_Dong', url: 'https://github.com/NPAnhDuc/Do_Tuong_Dong', purpose: 'Similarity tool starter repo', stack: 'No commits yet', vis: 'Public', priv: false },
-            { name: 'desktop-tutorial', url: 'https://github.com/NPAnhDuc/desktop-tutorial', purpose: 'GitHub Desktop tutorial', stack: 'Markdown', vis: 'Private', priv: true }
-          ]
+          name: 'webshop (TechStore)',
+          desc: 'Full-stack PC commerce with React 18, TypeScript, Express API, 11-module admin portal, and Docker CI/CD.',
+          lang: 'TypeScript / React',
+          vis: 'Public',
+          url: 'https://github.com/NPAnhDuc/webshop'
+        },
+        {
+          name: 'phone-store-assistant',
+          desc: 'Multi-turn LangGraph sales assistant routing search, comparison, price/stock lookup, and policy RAG.',
+          lang: 'Python / LangGraph',
+          vis: '[add repo URL if public]',
+          url: ''
+        },
+        {
+          name: 'yolo-hand-xray',
+          desc: 'YOLO detector paired with OpenCV preprocessing for hand X-ray finger-joint localization.',
+          lang: 'Python / PyTorch',
+          vis: '[add repo URL if public]',
+          url: ''
+        },
+        {
+          name: 'fundus-retinopathy-ensemble',
+          desc: 'Weighted soft-voting Swin-T and ResNet50 ensemble across 5 merged clinical fundus datasets.',
+          lang: 'Python / PyTorch',
+          vis: '[add repo URL if public]',
+          url: ''
         }
       ]
     },

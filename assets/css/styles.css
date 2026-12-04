@@ -1284,86 +1284,84 @@ html:not(.js) [data-loop-toggle] {
   }
 }
 
-/* Section 3: GitHub Repositories Index */
-.repo-controls {
+/* Section 3: Curated 5 Featured Repositories */
+.repo-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.repo-card {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.repo-card--lead {
+  grid-column: span 2;
+}
+.repo-card:hover {
+  border-color: var(--color-signal);
+  transform: translateY(-2px);
+}
+.repo-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+.repo-card__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.repo-card__vis {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.repo-card__desc {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.repo-card__foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
-.sec--band .btn--quiet:hover,
-.sec--band .layer-btn:hover {
-  background: var(--color-paper-3);
+.repo-card__lang {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-signal);
 }
-.repo-table-wrap {
-  width: 100%;
-  overflow-x: auto;
+.repo-cta-row {
+  margin-top: var(--space-xl);
+  display: flex;
+  justify-content: flex-start;
 }
-.repo-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-.repo-table th,
-.repo-table td {
-  padding: var(--space-md) var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-  vertical-align: top;
-}
-.repo-table th {
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-.repo-table tr {
-  transition: background-color var(--dur-short) var(--ease-out);
-}
-.repo-table tbody tr:hover {
-  background: var(--color-paper-3);
-}
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr,
-[role="tabpanel"]:not([hidden]) .skills-table tbody tr {
-  animation: rowCascade 380ms var(--ease-out) both;
-}
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr:nth-child(2),
-[role="tabpanel"]:not([hidden]) .skills-table tbody tr:nth-child(2) { animation-delay: 45ms; }
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr:nth-child(3),
-[role="tabpanel"]:not([hidden]) .skills-table tbody tr:nth-child(3) { animation-delay: 90ms; }
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr:nth-child(4),
-[role="tabpanel"]:not([hidden]) .skills-table tbody tr:nth-child(4) { animation-delay: 135ms; }
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr:nth-child(5) { animation-delay: 180ms; }
-[role="tabpanel"]:not([hidden]) .repo-table tbody tr:nth-child(6) { animation-delay: 225ms; }
-@media (prefers-reduced-motion: reduce) {
-  [role="tabpanel"]:not([hidden]) .repo-table tbody tr,
-  [role="tabpanel"]:not([hidden]) .skills-table tbody tr {
-    animation: none;
+@media (max-width: 48rem) {
+  .repo-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repo-card--lead {
+    grid-column: span 1;
   }
 }
-
-.repo-name {
-  font-weight: 400;
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-.repo-name a {
-  text-decoration: none;
-  border-bottom: var(--rule-hair) solid var(--color-rule-2);
-  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-}
-.repo-name a:hover {
-  color: var(--color-signal);
-  border-bottom-color: var(--color-signal);
-}
-.repo-vis {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-.repo-vis--private {
-  color: var(--color-signal);
+@media (prefers-reduced-motion: reduce) {
+  .repo-card:hover {
+    transform: none;
+  }
 }
 
 /* Section 4: Skills Table + Edu + EV Photo */
