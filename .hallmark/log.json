@@ -1,0 +1,71 @@
+[
+ {
+  "gateClean": true,
+  "screenshots": [
+   "portfolio/.hallmark/shots/index-1440x900.png",
+   "portfolio/.hallmark/shots/index-1440-full.png",
+   "portfolio/.hallmark/shots/index-375.png"
+  ],
+  "finishReview": "7/7 resolved (QCD removed, dual packets, comet satellites, Light/Dark + Vi/En)",
+  "heroReview": "5/5 resolved",
+  "theme": "vantage",
+  "date": "2026-12-04",
+  "mode": "build"
+ },
+ {
+  "axes": "dark/grotesk-sans/chromatic-lime",
+  "shape": "Narrative Workflow",
+  "entry": "Nguyen Phan Anh Duc, bilingual light+dark AI Engineer portfolio",
+  "sections": [
+   "Hero",
+   "Experience Switcher",
+   "Projects Switcher + Pipeline Diagrams",
+   "18-Repo Index Band",
+   "Skills Edu and EV Photo",
+   "Contact Rows",
+   "Colophon Footer"
+  ],
+  "imagery": "product sample (3,200-pt interactive 3D cloud + animated architecture diagrams + VinFast inspector) and 1 library photo (close-up-of-an-electric-car-charging-traffic-lights-in-a-blu-1920.jpg)",
+  "fingerprint": "Numbered|Two-column asymmetric|Hairline|Solid|Tightly cropped|Fade-up stagger",
+  "waived": [],
+  "hero": "Stage",
+  "signature": "Interactive 3,200-point 3D cloud with camera cluster morph, pointer ripple, SVG leaders and dual light/dark + VN/EN switchers",
+  "prompt": "Upgrade portfolio with richer animations, light/dark toggle, and ENG/VN bilingual switcher",
+  "footer": "colophon block",
+  "photos": [
+   "close-up-of-an-electric-car-charging-traffic-lights-in-a-blu"
+  ],
+  "theme": "vantage",
+  "nav": "edge-aligned",
+  "date": "2026-12-04",
+  "mode": "build"
+ },
+ {
+  "axes": "dark/grotesk-sans/chromatic-lime",
+  "shape": "Narrative Workflow",
+  "entry": "Nguyen Phan Anh Duc, AI Engineer personal portfolio",
+  "sections": [
+   "Hero",
+   "Experience Switcher",
+   "Projects Switcher",
+   "18-Repo Index Band",
+   "Skills Edu and EV Photo",
+   "Contact Rows",
+   "Colophon Footer"
+  ],
+  "imagery": "product sample (3D embedding cloud + interactive VinFast inspector) and 1 library photo (close-up-of-an-electric-car-charging-traffic-lights-in-a-blu-1920.jpg)",
+  "fingerprint": "Numbered|Two-column asymmetric|Hairline|Solid|Tightly cropped|Fade-up stagger",
+  "waived": [],
+  "hero": "Stage",
+  "signature": "Interactive 3D embedding point cloud with SVG leaders anchored to 3D geometry and layer toggles",
+  "prompt": "Personal portfolio website for Nguyen Phan Anh Duc using Hallmark",
+  "footer": "colophon block",
+  "photos": [
+   "close-up-of-an-electric-car-charging-traffic-lights-in-a-blu"
+  ],
+  "theme": "vantage",
+  "nav": "edge-aligned",
+  "date": "2026-12-04",
+  "mode": "build"
+ }
+]
