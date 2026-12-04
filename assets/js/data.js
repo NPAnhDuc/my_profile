@@ -171,114 +171,139 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     projects: {
-      heading: '2. Năm hệ thống AI và Web',
-      lead: 'LLM, LangGraph, web và Vision.',
-      tabsAria: 'Chọn dự án để xem chi tiết',
+      heading: '2. Năm dự án AI & Web',
+      lead: 'Mỗi dự án trình bày theo chuỗi Vấn đề, Cách làm, Kiến trúc, Kết quả đo và Giới hạn.',
+      tabsAria: 'Chọn dự án để xem case study chi tiết',
+      labels: {
+        problem: 'Vấn đề',
+        approach: 'Cách làm',
+        arch: 'Sơ đồ kiến trúc',
+        results: 'Kết quả',
+        limits: 'Giới hạn và bước tiếp',
+        stack: 'Stack',
+        repoLink: 'Mã nguồn GitHub',
+        demoLink: 'Mở Demo'
+      },
       items: [
         {
           id: 'proj-t1', panelId: 'proj-p1',
-          rowTitle: 'FluentLoop', rowMeta: '91,8%', rowMetaNum: true,
-          heading: 'FluentLoop, trợ lý luyện nói',
-          desc: 'Next.js, Whisper, Kokoro TTS, RAG và Qwen3-1.7B.',
-          svgAria: 'Sơ đồ luồng xử lý FluentLoop: Giọng nói qua Whisper, Grammar RAG, Qwen3-1.7B và Kokoro TTS',
-          svgLines: [[114, 146], [264, 296], [412, 438]], packetStartX: 114,
+          rowTitle: 'FluentLoop', rowMeta: '91,8% keep', rowMetaNum: true,
+          heading: 'FluentLoop – Trợ lý luyện nói & ngữ pháp',
+          problem: 'Người luyện nói tiếng Anh thiếu phản hồi ngữ pháp tức thì có bằng chứng nguồn và mô hình ngôn ngữ nhỏ dễ sửa làm sai lệch ý gốc.',
+          approach: 'Ứng dụng Next.js chạy Whisper STT ngay trong trình duyệt, Agent Router nối Grammar RAG (grounding chặt, từ chối khi thiếu bằng chứng), Kokoro TTS + avatar; fine-tune Qwen3-1.7B qua Unsloth QLoRA trên bộ 807 / 267 / 43 (train/dev/blind-test, đã kiểm rò rỉ) cùng bộ test E2E, retrieval, adversarial và language-boundary.',
+          svgAria: 'Kiến trúc FluentLoop: Browser Whisper qua Agent Router và Grammar RAG, Qwen3-1.7B QLoRA rồi Kokoro TTS',
+          svgLines: [[118, 142], [268, 294], [418, 442]], packetStartX: 118,
           svgBoxes: [
-            { x: 4, w: 110, label: 'Whisper STT', highlight: false },
-            { x: 146, w: 118, label: 'Grammar RAG', highlight: false },
-            { x: 296, w: 116, label: 'Qwen3-1.7B', highlight: true },
-            { x: 438, w: 98, label: 'Kokoro TTS', highlight: false }
+            { x: 4, w: 114, label: 'Whisper STT', highlight: false },
+            { x: 142, w: 126, label: 'Grammar RAG', highlight: false },
+            { x: 294, w: 124, label: 'Qwen3-1.7B', highlight: true },
+            { x: 442, w: 94, label: 'Kokoro TTS', highlight: false }
           ],
-          metrics: [
-            { label: 'Bộ dữ liệu', value: '807 / 267 / 43', num: true },
-            { label: 'Sửa chuẩn', value: '80,9%', num: true },
-            { label: 'Giữ nghĩa', value: '91,8%', num: true }
+          results: [
+            { value: '80,9%', label: 'Sửa đúng (exact match)' },
+            { value: '90,0%', label: 'Đạt nới lỏng (relaxed)' },
+            { value: '91,8%', label: 'Giữ nghĩa gốc (blind-test 43 ca)' }
           ],
-          stack: 'Next.js, Whisper, Kokoro TTS, Unsloth, Qwen3-1.7B',
-          repoUrl: ''
+          limits: 'Mở rộng dữ liệu hội thoại nhiều lượt tự nhiên và tối ưu thời gian nạp mô hình speech trên trình duyệt yếu.',
+          tags: ['Next.js', 'Whisper STT', 'Grammar RAG', 'Unsloth QLoRA', 'Qwen3-1.7B', 'Kokoro TTS'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t2', panelId: 'proj-p2',
-          rowTitle: 'Phone Store Assistant', rowMeta: 'LangGraph', rowMetaNum: false,
-          heading: 'Phone Store AI Assistant',
-          desc: 'Trợ lý bán hàng đa lượt bằng LangGraph tìm kiếm, so sánh, tra giá và tồn kho qua RAG.',
-          svgAria: 'Sơ đồ luồng LangGraph: Ý định người dùng qua bộ định tuyến đến công cụ tra giá và bộ nhớ hội thoại',
-          svgLines: [[118, 152], [274, 306], [414, 438]], packetStartX: 118,
+          rowTitle: 'Phone Store AI Sales Assistant', rowMeta: 'LangGraph', rowMetaNum: false,
+          heading: 'Phone Store AI Sales Assistant',
+          problem: 'Chatbot tư vấn điện thoại một lượt dễ mất ngữ cảnh so sánh giữa nhiều máy và hay suy đoán sai giá bán hoặc chính sách bảo hành.',
+          approach: 'Dùng LangGraph điều phối hội thoại nhiều lượt kèm bộ nhớ hội thoại; cung cấp tool tìm kiếm, so sánh thông số, tra giá và tồn kho kết hợp RAG trên catalog và tài liệu chính sách.',
+          svgAria: 'Kiến trúc LangGraph cho Phone Store: Intent Router, LangGraph State, Tool tìm/tra giá và Policy RAG',
+          svgLines: [[118, 148], [274, 304], [418, 442]], packetStartX: 118,
           svgBoxes: [
             { x: 4, w: 114, label: 'Intent Router', highlight: false },
-            { x: 152, w: 122, label: 'LangGraph State', highlight: true },
-            { x: 306, w: 108, label: 'Tool Search', highlight: false },
-            { x: 438, w: 98, label: 'Policy RAG', highlight: false }
+            { x: 148, w: 126, label: 'LangGraph State', highlight: true },
+            { x: 304, w: 114, label: 'Catalog Tools', highlight: false },
+            { x: 442, w: 94, label: 'Policy RAG', highlight: false }
           ],
-          metrics: [
-            { label: 'Điều phối', value: 'LangGraph', num: false },
-            { label: 'Truy xuất', value: 'Vector RAG', num: false },
-            { label: 'Ngữ cảnh', value: 'Đa lượt', num: false }
+          results: [
+            { value: '[điền số đo]', label: 'Độ chính xác hội thoại nhiều lượt' },
+            { value: '[điền số đo]', label: 'Tỷ lệ gọi đúng tool / trích nguồn' }
           ],
-          stack: 'LangGraph, Tool calling, RAG, Python',
-          repoUrl: ''
+          limits: 'Chưa chuẩn hóa bộ test benchmark tự động cho các câu hỏi gài bẫy chính sách và nhiều phiên song song.',
+          tags: ['LangGraph', 'Tool Calling', 'RAG', 'Conversation Memory', 'Python'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t3', panelId: 'proj-p3',
           rowTitle: 'TechStore Webshop', rowMeta: '11 module', rowMetaNum: true,
-          heading: 'TechStore PC Studio',
-          desc: 'Sàn bán PC full-stack với cổng quản trị 11 phân hệ, PC Builder, chatbot AI và Docker CI/CD.',
-          svgAria: 'Sơ đồ kiến trúc TechStore: React Storefront qua Express API đến cổng Admin 11 module và Docker',
-          svgLines: [[126, 160], [274, 306], [420, 444]], packetStartX: 126,
+          heading: 'TechStore Webshop (Full-stack)',
+          problem: 'Cửa hàng linh kiện PC cần giao diện mua sắm tích hợp công cụ chọn cấu hình PC Builder, trợ lý hỏi đáp và hệ thống quản trị đồng nhất.',
+          approach: 'Phát triển frontend React 18 + TypeScript + Tailwind nối API Node.js + Express; hoàn thiện trang quản trị 11 module, PC Builder kiểm tra tương thích, chatbot và tự động hóa CI/CD qua GitHub Actions + Docker triển khai trên Render.',
+          svgAria: 'Kiến trúc TechStore: React 18 + TypeScript qua Express API nối Admin 11 module và Docker CI/CD',
+          svgLines: [[124, 154], [268, 298], [418, 442]], packetStartX: 124,
           svgBoxes: [
-            { x: 4, w: 122, label: 'React Storefront', highlight: false },
-            { x: 160, w: 114, label: 'Express API', highlight: false },
-            { x: 306, w: 114, label: '11 Admin Tabs', highlight: true },
-            { x: 444, w: 92, label: 'Docker CI', highlight: false }
+            { x: 4, w: 120, label: 'React 18 + TS', highlight: false },
+            { x: 154, w: 114, label: 'Express API', highlight: false },
+            { x: 298, w: 120, label: '11 Admin Tabs', highlight: true },
+            { x: 442, w: 94, label: 'Docker Render', highlight: false }
           ],
-          metrics: [
-            { label: 'Quản trị', value: '11 module', num: true },
-            { label: 'Triển khai', value: 'Docker CI/CD', num: false },
-            { label: 'GitHub', value: '28 commit', num: true }
+          results: [
+            { value: '11', label: 'Module quản trị vận hành' },
+            { value: 'CI/CD', label: 'GitHub Actions + Docker lên Render' }
           ],
-          stack: 'React, TypeScript, Tailwind, Express',
-          repoUrl: 'https://github.com/NPAnhDuc/webshop'
+          limits: 'Cần bổ sung phân trang phía máy chủ cho bảng đơn hàng lớn và gắn giám sát thời gian phản hồi dịch vụ chatbot.',
+          tags: ['React 18', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'Docker', 'GitHub Actions'],
+          repoUrl: 'https://github.com/NPAnhDuc/webshop',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t4', panelId: 'proj-p4',
-          rowTitle: 'YOLO X-quang tay', rowMeta: 'PyTorch', rowMetaNum: false,
-          heading: 'Nhận diện khớp ngón tay X-quang',
-          desc: 'Train YOLO phát hiện khớp ngón tay trên X-quang bàn tay, đánh giá mAP trên tập held-out.',
-          svgAria: 'Sơ đồ thị giác máy tính: Ảnh X-quang qua tiền xử lý OpenCV vào mô hình YOLO và đánh giá mAP',
-          svgLines: [[118, 152], [266, 300], [412, 438]], packetStartX: 118,
+          rowTitle: 'YOLO X-quang bàn tay', rowMeta: 'mAP [điền]', rowMetaNum: true,
+          heading: 'YOLO phát hiện khớp ngón tay X-quang',
+          problem: 'Các khớp ngón tay trên phim X-quang có kích thước nhỏ, dễ nhiễu mô mềm và chồng lấn vùng xương gây khó cho mô hình phát hiện chuẩn.',
+          approach: 'Tiền xử lý ảnh X-quang bằng OpenCV để chuẩn hóa kích thước và tương phản cục bộ, huấn luyện mô hình YOLO nhận diện vùng khớp ngón tay và đánh giá trên tập held-out độc lập.',
+          svgAria: 'Pipeline Vision: Ảnh X-quang qua tiền xử lý OpenCV vào mô hình YOLO và đánh giá held-out mAP',
+          svgLines: [[114, 144], [262, 292], [414, 440]], packetStartX: 114,
           svgBoxes: [
-            { x: 4, w: 114, label: 'Hand X-ray', highlight: false },
-            { x: 152, w: 114, label: 'OpenCV Prep', highlight: false },
-            { x: 300, w: 112, label: 'YOLO Detect', highlight: true },
-            { x: 438, w: 98, label: 'Held-out mAP', highlight: false }
+            { x: 4, w: 110, label: 'Hand X-ray', highlight: false },
+            { x: 144, w: 118, label: 'OpenCV Prep', highlight: false },
+            { x: 292, w: 122, label: 'YOLO Detect', highlight: true },
+            { x: 440, w: 96, label: 'Held-out mAP', highlight: false }
           ],
-          metrics: [
-            { label: 'Mô hình', value: 'YOLO', num: false },
-            { label: 'Thước đo', value: 'Held-out mAP', num: false },
-            { label: 'Xử lý', value: 'OpenCV', num: false }
+          results: [
+            { value: 'mAP@0.5 = [điền]', label: 'Đo trên tập held-out' }
           ],
-          stack: 'YOLO, PyTorch, OpenCV',
-          repoUrl: ''
+          limits: 'Cần bổ sung ảnh dự đoán kèm bounding box minh họa và thử nghiệm thêm trên ảnh X-quang từ nguồn thiết bị khác.',
+          tags: ['YOLO', 'PyTorch', 'OpenCV'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t5', panelId: 'proj-p5',
-          rowTitle: 'Võng mạc tiểu đường', rowMeta: '2×T4 GPU', rowMetaNum: true,
-          heading: 'Phân loại võng mạc tiểu đường',
-          desc: 'Ensemble Swin-T và ResNet50 phân loại 5 mức bệnh trên dữ liệu gộp 5 nguồn y tế.',
-          svgAria: 'Sơ đồ phân loại võng mạc: 5 bộ dữ liệu gộp chạy song song Swin-T và ResNet50 qua soft-voting ra 5 lớp',
-          svgLines: [[122, 152], [276, 306], [420, 444]], packetStartX: 122,
+          rowTitle: 'Phân loại võng mạc tiểu đường', rowMeta: '2×T4 GPU', rowMetaNum: true,
+          heading: 'Phân loại võng mạc tiểu đường (5 lớp)',
+          problem: 'Phân loại 5 mức độ bệnh lý võng mạc từ ảnh đáy mắt gặp mất cân bằng lớp nặng và khác biệt phân bố giữa các bộ dữ liệu bệnh viện.',
+          approach: 'Gộp 5 bộ dữ liệu chuẩn (APTOS, DDR, IDRiD, EyePACS, Messidor); kết hợp Swin-T và ResNet50 theo cơ chế ensemble soft-voting, huấn luyện song song trên 2 GPU T4 qua DataParallel.',
+          svgAria: 'Pipeline phân loại võng mạc: 5 bộ dữ liệu gộp vào Swin-T và ResNet50 (2xT4 DataParallel) rồi soft-voting ra 5 lớp',
+          svgLines: [[118, 146], [278, 306], [426, 450]], packetStartX: 118,
           svgBoxes: [
-            { x: 4, w: 118, label: '5 Datasets', highlight: false },
-            { x: 152, w: 124, label: 'Swin-T + ResNet', highlight: true },
-            { x: 306, w: 114, label: 'Soft-Voting', highlight: false },
-            { x: 444, w: 92, label: '5 Grades', highlight: false }
+            { x: 4, w: 114, label: '5 Merged Sets', highlight: false },
+            { x: 146, w: 132, label: 'Swin-T + ResNet', highlight: true },
+            { x: 306, w: 120, label: '2xT4 Parallel', highlight: false },
+            { x: 450, w: 86, label: 'Soft-Vote', highlight: false }
           ],
-          metrics: [
-            { label: 'Phân lớp', value: '5 mức', num: true },
-            { label: 'Dữ liệu', value: '5 bộ gộp', num: true },
-            { label: 'Phần cứng', value: '2×T4 GPU', num: true }
+          results: [
+            { value: '[Accuracy / QWK]', label: 'Chỉ số đánh giá đa lớp' },
+            { value: '5 bộ', label: 'APTOS · DDR · IDRiD · EyePACS · Messidor' }
           ],
-          stack: 'PyTorch, Swin Transformer, ResNet50, Kaggle',
-          repoUrl: ''
+          limits: 'Cần bổ sung đánh giá domain shift riêng trên từng bộ dữ liệu độc lập và hiệu chuẩn ngưỡng xác suất lâm sàng.',
+          tags: ['PyTorch', 'Swin-T', 'ResNet50', 'DataParallel', '2×T4 GPU'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         }
       ]
     },
@@ -508,114 +533,139 @@ globalThis.PORTFOLIO_DATA = {
       ]
     },
     projects: {
-      heading: '2. Five AI and Web Systems',
-      lead: 'Fine-tuning, LangGraph, web and vision.',
-      tabsAria: 'Select a system to inspect details',
+      heading: '2. Five AI & Web Case Studies',
+      lead: 'Structured by Problem, Approach, Architecture, Measured Results, and Limits.',
+      tabsAria: 'Select a project case study',
+      labels: {
+        problem: 'Problem',
+        approach: 'Approach',
+        arch: 'Architecture',
+        results: 'Results',
+        limits: 'Limits & Next Steps',
+        stack: 'Stack',
+        repoLink: 'GitHub Repo',
+        demoLink: 'Live Demo'
+      },
       items: [
         {
           id: 'proj-t1', panelId: 'proj-p1',
-          rowTitle: 'FluentLoop', rowMeta: '91.8%', rowMetaNum: true,
-          heading: 'FluentLoop Speaking Assistant',
-          desc: 'Next.js, Whisper, Kokoro TTS, RAG and Qwen3-1.7B.',
-          svgAria: 'FluentLoop architecture flow: browser Whisper to Grammar RAG, Qwen3-1.7B and Kokoro TTS',
-          svgLines: [[114, 146], [264, 296], [412, 438]], packetStartX: 114,
+          rowTitle: 'FluentLoop', rowMeta: '91.8% keep', rowMetaNum: true,
+          heading: 'FluentLoop – Speaking & Grammar Assistant',
+          problem: 'English speaking learners lack immediate grammar feedback grounded in verified rules, while small LLMs easily distort original speaker intent.',
+          approach: 'Built Next.js app with in-browser Whisper STT, Agent Router + grounded Grammar RAG (refuses when evidence is missing), Kokoro TTS + avatar; QLoRA fine-tuned Qwen3-1.7B via Unsloth on leak-checked 807 / 267 / 43 (train/dev/blind-test) split with E2E, retrieval, adversarial, and language-boundary tests.',
+          svgAria: 'FluentLoop architecture: Browser Whisper through Agent + Grammar RAG, Qwen3-1.7B QLoRA, and Kokoro TTS',
+          svgLines: [[118, 142], [268, 294], [418, 442]], packetStartX: 118,
           svgBoxes: [
-            { x: 4, w: 110, label: 'Whisper STT', highlight: false },
-            { x: 146, w: 118, label: 'Grammar RAG', highlight: false },
-            { x: 296, w: 116, label: 'Qwen3-1.7B', highlight: true },
-            { x: 438, w: 98, label: 'Kokoro TTS', highlight: false }
+            { x: 4, w: 114, label: 'Whisper STT', highlight: false },
+            { x: 142, w: 126, label: 'Grammar RAG', highlight: false },
+            { x: 294, w: 124, label: 'Qwen3-1.7B', highlight: true },
+            { x: 442, w: 94, label: 'Kokoro TTS', highlight: false }
           ],
-          metrics: [
-            { label: 'Dataset', value: '807 / 267 / 43', num: true },
-            { label: 'Correction', value: '80.9%', num: true },
-            { label: 'Preservation', value: '91.8%', num: true }
+          results: [
+            { value: '80.9%', label: 'Exact correction match' },
+            { value: '90.0%', label: 'Relaxed match' },
+            { value: '91.8%', label: 'Preservation accuracy (43 blind cases)' }
           ],
-          stack: 'Next.js, Whisper, Kokoro TTS, Unsloth, Qwen3-1.7B',
-          repoUrl: ''
+          limits: 'Expand multi-turn conversational grammar data and cut cold speech-model initialization time on low-end browsers.',
+          tags: ['Next.js', 'Whisper STT', 'Grammar RAG', 'Unsloth QLoRA', 'Qwen3-1.7B', 'Kokoro TTS'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t2', panelId: 'proj-p2',
-          rowTitle: 'Phone Store Assistant', rowMeta: 'LangGraph', rowMetaNum: false,
-          heading: 'Phone Store AI Assistant',
-          desc: 'Multi-turn LangGraph sales assistant routing product search, comparisons, stock and price lookup.',
-          svgAria: 'LangGraph workflow diagram: Intent Router through LangGraph State to Tool Search and Policy RAG',
-          svgLines: [[118, 152], [274, 306], [414, 438]], packetStartX: 118,
+          rowTitle: 'Phone Store AI Sales Assistant', rowMeta: 'LangGraph', rowMetaNum: false,
+          heading: 'Phone Store AI Sales Assistant',
+          problem: 'Single-turn retail bots lose comparison context across phone models and hallucinate pricing or warranty terms.',
+          approach: 'Orchestrated multi-turn conversation state using LangGraph with search, spec comparison, price/stock lookup tools backed by catalog + policy RAG and conversation memory.',
+          svgAria: 'Phone Store LangGraph flow: Intent Router through LangGraph State to Catalog Tools and Policy RAG',
+          svgLines: [[118, 148], [274, 304], [418, 442]], packetStartX: 118,
           svgBoxes: [
             { x: 4, w: 114, label: 'Intent Router', highlight: false },
-            { x: 152, w: 122, label: 'LangGraph State', highlight: true },
-            { x: 306, w: 108, label: 'Tool Search', highlight: false },
-            { x: 438, w: 98, label: 'Policy RAG', highlight: false }
+            { x: 148, w: 126, label: 'LangGraph State', highlight: true },
+            { x: 304, w: 114, label: 'Catalog Tools', highlight: false },
+            { x: 442, w: 94, label: 'Policy RAG', highlight: false }
           ],
-          metrics: [
-            { label: 'Orchestrator', value: 'LangGraph', num: false },
-            { label: 'Retrieval', value: 'Vector RAG', num: false },
-            { label: 'Context', value: 'Multi-turn', num: false }
+          results: [
+            { value: '[fill metric]', label: 'Multi-turn task accuracy' },
+            { value: '[fill metric]', label: 'Tool / policy grounding rate' }
           ],
-          stack: 'LangGraph, Tool calling, RAG, Python',
-          repoUrl: ''
+          limits: 'Needs an automated multi-turn adversarial evaluation suite to benchmark concurrent sessions and policy edge cases.',
+          tags: ['LangGraph', 'Tool Calling', 'RAG', 'Conversation Memory', 'Python'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t3', panelId: 'proj-p3',
           rowTitle: 'TechStore Webshop', rowMeta: '11 modules', rowMetaNum: true,
-          heading: 'TechStore PC Studio',
-          desc: 'Full-stack PC commerce with 11-module admin portal, PC Builder, AI chatbot and Docker CI/CD.',
-          svgAria: 'TechStore system diagram: React Storefront through Express API to 11 Admin Tabs and Docker CI',
-          svgLines: [[126, 160], [274, 306], [420, 444]], packetStartX: 126,
+          heading: 'TechStore Webshop (Full-Stack)',
+          problem: 'PC hardware commerce requires compatibility checks in a PC Builder, an embedded AI assistant, and unified admin operations.',
+          approach: 'Built React 18 + TypeScript + Tailwind storefront and 11-module admin portal over Node.js + Express backend with PC Builder, AI chatbot, and GitHub Actions + Docker CI/CD deploying to Render.',
+          svgAria: 'TechStore architecture: React 18 + TS via Express API to 11 Admin Tabs and Docker CI/CD',
+          svgLines: [[124, 154], [268, 298], [418, 442]], packetStartX: 124,
           svgBoxes: [
-            { x: 4, w: 122, label: 'React Storefront', highlight: false },
-            { x: 160, w: 114, label: 'Express API', highlight: false },
-            { x: 306, w: 114, label: '11 Admin Tabs', highlight: true },
-            { x: 444, w: 92, label: 'Docker CI', highlight: false }
+            { x: 4, w: 120, label: 'React 18 + TS', highlight: false },
+            { x: 154, w: 114, label: 'Express API', highlight: false },
+            { x: 298, w: 120, label: '11 Admin Tabs', highlight: true },
+            { x: 442, w: 94, label: 'Docker Render', highlight: false }
           ],
-          metrics: [
-            { label: 'Admin portal', value: '11 modules', num: true },
-            { label: 'Deploy', value: 'Docker CI/CD', num: false },
-            { label: 'GitHub', value: '28 commits', num: true }
+          results: [
+            { value: '11', label: 'Integrated admin portal modules' },
+            { value: 'CI/CD', label: 'GitHub Actions + Docker to Render' }
           ],
-          stack: 'React, TypeScript, Tailwind, Express',
-          repoUrl: 'https://github.com/NPAnhDuc/webshop'
+          limits: 'Requires server-side pagination for large order ledgers and latency monitoring on embedded chatbot routes.',
+          tags: ['React 18', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'Docker', 'GitHub Actions'],
+          repoUrl: 'https://github.com/NPAnhDuc/webshop',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t4', panelId: 'proj-p4',
-          rowTitle: 'Hand X-ray YOLO', rowMeta: 'PyTorch', rowMetaNum: false,
+          rowTitle: 'Hand X-ray YOLO', rowMeta: 'mAP [fill]', rowMetaNum: true,
           heading: 'Hand X-ray Finger Joint Detection',
-          desc: 'Trained YOLO for finger-joint detection on hand X-rays and evaluated mAP on held-out test set.',
-          svgAria: 'Vision pipeline: Hand X-ray through OpenCV Prep into YOLO Detect and Held-out mAP evaluation',
-          svgLines: [[118, 152], [266, 300], [412, 438]], packetStartX: 118,
+          problem: 'Finger joints in hand radiographs are small, low-contrast, and frequently overlap adjacent bone structures.',
+          approach: 'Applied OpenCV contrast normalization and preprocessing, trained a YOLO detector for finger-joint localization, and evaluated on a held-out split.',
+          svgAria: 'Vision flow: Hand X-ray through OpenCV Prep into YOLO Detect and Held-out mAP evaluation',
+          svgLines: [[114, 144], [262, 292], [414, 440]], packetStartX: 114,
           svgBoxes: [
-            { x: 4, w: 114, label: 'Hand X-ray', highlight: false },
-            { x: 152, w: 114, label: 'OpenCV Prep', highlight: false },
-            { x: 300, w: 112, label: 'YOLO Detect', highlight: true },
-            { x: 438, w: 98, label: 'Held-out mAP', highlight: false }
+            { x: 4, w: 110, label: 'Hand X-ray', highlight: false },
+            { x: 144, w: 118, label: 'OpenCV Prep', highlight: false },
+            { x: 292, w: 122, label: 'YOLO Detect', highlight: true },
+            { x: 440, w: 96, label: 'Held-out mAP', highlight: false }
           ],
-          metrics: [
-            { label: 'Model', value: 'YOLO', num: false },
-            { label: 'Metric', value: 'Held-out mAP', num: false },
-            { label: 'Vision', value: 'OpenCV', num: false }
+          results: [
+            { value: 'mAP@0.5 = [fill]', label: 'Held-out test set evaluation' }
           ],
-          stack: 'YOLO, PyTorch, OpenCV',
-          repoUrl: ''
+          limits: 'Needs annotated prediction bounding-box previews and cross-device generalization checks.',
+          tags: ['YOLO', 'PyTorch', 'OpenCV'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         },
         {
           id: 'proj-t5', panelId: 'proj-p5',
-          rowTitle: 'Retinopathy Ensemble', rowMeta: '2×T4 GPU', rowMetaNum: true,
-          heading: 'Diabetic Retinopathy Grading',
-          desc: 'Weighted soft-voting Swin-T and ResNet50 ensemble across 5 merged fundus datasets.',
-          svgAria: 'Retinopathy classification pipeline: 5 Datasets into Swin-T + ResNet, Soft-Voting and 5 Grades',
-          svgLines: [[122, 152], [276, 306], [420, 444]], packetStartX: 122,
+          rowTitle: 'Diabetic Retinopathy Grading', rowMeta: '2×T4 GPU', rowMetaNum: true,
+          heading: 'Diabetic Retinopathy Grading (5 Classes)',
+          problem: 'Five-grade fundus screening suffers from heavy class imbalance and illumination domain shift across clinical cohorts.',
+          approach: 'Merged 5 datasets (APTOS, DDR, IDRiD, EyePACS, Messidor); trained Swin-T + ResNet50 soft-voting ensemble across 2×T4 GPUs via DataParallel.',
+          svgAria: 'Retinopathy pipeline: 5 Merged Sets into Swin-T + ResNet, 2xT4 DataParallel, and Soft-Voting',
+          svgLines: [[118, 146], [278, 306], [426, 450]], packetStartX: 118,
           svgBoxes: [
-            { x: 4, w: 118, label: '5 Datasets', highlight: false },
-            { x: 152, w: 124, label: 'Swin-T + ResNet', highlight: true },
-            { x: 306, w: 114, label: 'Soft-Voting', highlight: false },
-            { x: 444, w: 92, label: '5 Grades', highlight: false }
+            { x: 4, w: 114, label: '5 Merged Sets', highlight: false },
+            { x: 146, w: 132, label: 'Swin-T + ResNet', highlight: true },
+            { x: 306, w: 120, label: '2xT4 Parallel', highlight: false },
+            { x: 450, w: 86, label: 'Soft-Vote', highlight: false }
           ],
-          metrics: [
-            { label: 'Classes', value: '5 grades', num: true },
-            { label: 'Datasets', value: '5 merged', num: true },
-            { label: 'Compute', value: '2×T4 GPU', num: true }
+          results: [
+            { value: '[Accuracy / QWK]', label: 'Multi-grade held-out score' },
+            { value: '5 sets', label: 'APTOS, DDR, IDRiD, EyePACS, Messidor' }
           ],
-          stack: 'PyTorch, Swin Transformer, ResNet50, Kaggle',
-          repoUrl: ''
+          limits: 'Requires out-of-distribution testing per clinical camera domain and probability calibration before deployment.',
+          tags: ['PyTorch', 'Swin-T', 'ResNet50', 'DataParallel', '2×T4 GPU'],
+          repoUrl: '',
+          demoUrl: '',
+          previewImg: ''
         }
       ]
     },

@@ -329,7 +329,8 @@
       ])
     ]);
 
-    // 2. Projects
+    // 2. Projects (7-part structured case study)
+    const lb = t.projects.labels;
     const projSection = h('section', { className: 'sec--l', id: 'projects', 'aria-labelledby': 'proj-title' }, [
       h('div', { className: 'container' }, [
         h('div', { className: 'sec__head', 'data-reveal': '', style: '--i:0' }, [
@@ -337,23 +338,52 @@
           h('p', { className: 'lead', text: t.projects.lead })
         ]),
         h('div', { className: 'case-split', 'data-switch': 'proj' }, [
-          h('div', { className: 'case-detail ticks', 'data-reveal': '', style: '--i:1' }, t.projects.items.map((item, i) =>
-            h('section', { className: 'panel', role: 'tabpanel', id: item.panelId, 'aria-labelledby': item.id, hidden: i !== activeProjIdx }, [
+          h('div', { className: 'case-detail ticks', 'data-reveal': '', style: '--i:1' }, t.projects.items.map((item, i) => {
+            const hasLinks = Boolean(item.repoUrl || item.demoUrl);
+            return h('section', { className: 'panel', role: 'tabpanel', id: item.panelId, 'aria-labelledby': item.id, hidden: i !== activeProjIdx }, [
               h('h3', { text: item.heading }),
-              h('p', { text: item.desc }),
-              makeArchDiagram(item),
-              h('dl', { className: 'case-detail__metrics' }, item.metrics.map((m) =>
-                h('div', {}, [
-                  h('dt', { text: m.label }),
-                  h('dd', { className: m.num ? 'num' : '', text: m.value })
+              h('div', { className: 'case-study-grid' }, [
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.problem }),
+                  h('p', { text: item.problem })
+                ]),
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.approach }),
+                  h('p', { text: item.approach })
+                ]),
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.arch }),
+                  makeArchDiagram(item)
+                ]),
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.results }),
+                  h('dl', { className: 'case-detail__metrics' }, item.results.map((r) =>
+                    h('div', {}, [
+                      h('dt', { text: r.label }),
+                      h('dd', { className: 'num', text: r.value })
+                    ])
+                  ))
+                ]),
+                item.previewImg ? h('figure', { className: 'case-preview' }, [
+                  h('img', { src: item.previewImg, width: 720, height: 480, alt: item.heading, loading: 'lazy' })
+                ]) : null,
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.limits }),
+                  h('p', { text: item.limits })
+                ]),
+                h('div', { className: 'case-block' }, [
+                  h('span', { className: 'case-label', text: lb.stack }),
+                  makeChips(item.tags)
                 ])
-              )),
-              h('div', { className: 'case-detail__foot' }, [
-                h('span', { className: 'panel__stack', text: item.stack }),
-                item.repoUrl ? h('a', { className: 'btn btn--line btn--quiet', href: item.repoUrl, target: '_blank', rel: 'noopener', text: t.ui.openRepo }) : null
-              ])
-            ])
-          )),
+              ]),
+              hasLinks ? h('div', { className: 'case-detail__foot' }, [
+                h('div', { className: 'case-links' }, [
+                  item.repoUrl ? h('a', { className: 'btn btn--line btn--quiet', href: item.repoUrl, target: '_blank', rel: 'noopener', text: lb.repoLink }) : null,
+                  item.demoUrl ? h('a', { className: 'btn btn--line btn--quiet', href: item.demoUrl, target: '_blank', rel: 'noopener', text: lb.demoLink }) : null
+                ])
+              ]) : null
+            ]);
+          })),
           h('div', { className: 'case-nav', role: 'tablist', 'aria-label': t.projects.tabsAria, 'data-reveal': '', style: '--i:2' }, t.projects.items.map((item, i) =>
             h('button', {
               className: 'case-row', type: 'button', role: 'tab',
