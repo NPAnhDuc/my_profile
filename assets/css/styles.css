@@ -1,7 +1,5 @@
 /* Hallmark · built: bespoke · redesign: full · theme: custom · idea: "Precision AI engineering ledger with dual telemetry and 7-part case studies" · vibe: "restrained technical teal on warm ivory and dark slate" · genre: modern-minimal · job: hire · hero: Stage · nav: edge-aligned · footer: colophon · imagery: lazy Three.js 3,200-pt cloud with WebP fallback and inline SVG flow diagrams · signature: interactive 3D embedding observatory + structured VinFast tabs and 7-part project case studies · modes: light+dark · posture: restrained · axes: warm-ivory/be-vietnam-pro/teal · copy: verbatim */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, pruned internal test-tool clutter, removed EV photo and commit counts so proof carries the page */
-/* Hallmark · waive 64 · JetBrains Mono renders only tabular hero/project figures, repo identifiers and stack chips · user prompt mandates JetBrains Mono for figures and tech tags */
-/* Hallmark · waive 10b · header trims block spacing gently on scroll without shifting primary metrics below fold · compact header fits 1366x768 */
 /* Hallmark · dismissed 58 · dense 7-part technical case study panels and VinFast architecture tabs carry engineering depth · copy stays scannable per section structure */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -368,14 +366,21 @@ body {
 
 /* Hero (7-second scan layout) */
 .hero {
-  min-height: calc(100dvh - 118px);
+  min-height: calc(100dvh - 66px);
   display: flex;
-  align-items: center;
-  padding-block: var(--space-lg);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: clamp(20px, 3vh, 36px);
+  padding-bottom: 0;
+}
+.hero__stage {
+  margin-block: auto;
+  width: 100%;
 }
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
   gap: var(--space-2xl);
   align-items: center;
 }
@@ -384,9 +389,11 @@ body {
   gap: var(--space-md);
   align-content: center;
 }
-.hero__copy h1 {
+.hero__title-group {
   display: grid;
   gap: var(--space-xs);
+}
+.hero__copy h1 {
   max-width: 24ch;
   font-size: clamp(2rem, 3.3vw + 0.45rem, 3.4rem);
   line-height: 1.08;
@@ -485,6 +492,7 @@ body {
   margin: var(--space-xs) 0 0;
   padding: var(--space-md) var(--space-lg);
   background: var(--color-paper-2);
+  color: var(--color-ink);
   border-radius: var(--radius-card);
 }
 .hero__metrics div {
@@ -520,8 +528,8 @@ body {
 .cloud-stage__viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 760 / 520;
-  max-height: clamp(280px, 54dvh, 520px);
+  aspect-ratio: 6 / 5;
+  max-height: clamp(290px, 50dvh, 450px);
   background: var(--color-paper);
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -569,7 +577,9 @@ body {
   z-index: var(--z-raised);
   display: grid;
   gap: var(--space-3xs);
-  padding-bottom: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-paper) 84%, transparent);
   border-bottom: var(--rule-hair) solid var(--color-rule-2);
   pointer-events: none;
   transition: transform 420ms var(--ease-out), opacity 320ms var(--ease-out);
@@ -639,7 +649,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
   padding-top: var(--space-xs);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
@@ -648,6 +658,11 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
+}
+.cloud-layers .layer-btn,
+.cloud-stage__controls .btn--quiet {
+  padding: 0 var(--space-sm);
+  font-size: var(--text-xs);
 }
 .layer-btn {
   display: inline-flex;
@@ -786,7 +801,7 @@ html:not(.js) [data-loop-toggle] {
 
 /* Section rhythm */
 .sec--exp {
-  padding-block: var(--space-3xl) var(--section-gap-s);
+  padding-block: var(--section-gap) var(--section-gap-s);
 }
 .sec--l {
   padding-block: var(--section-gap-l) var(--section-gap);
@@ -836,7 +851,7 @@ html:not(.js) [data-loop-toggle] {
   right: 0;
   bottom: calc(-1 * var(--space-md));
   height: 1px;
-  background: linear-gradient(90deg, var(--color-signal), var(--color-rule) 42%, transparent);
+  background: var(--color-rule-2);
   transform-origin: left center;
 }
 .js .sec__head[data-reveal]::after {
@@ -1052,7 +1067,7 @@ html:not(.js) [data-loop-toggle] {
   color: var(--color-muted);
   padding-top: var(--space-xs);
 }
-.stack-chips {
+.stack-codes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
@@ -1060,7 +1075,7 @@ html:not(.js) [data-loop-toggle] {
   margin: 0;
   padding: var(--space-xs) 0 0;
 }
-.stack-chip {
+.stack-code {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: 1.4;
@@ -1068,7 +1083,10 @@ html:not(.js) [data-loop-toggle] {
   background: var(--color-paper);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  padding: 4px 10px;
+  padding: var(--space-2xs) var(--space-xs);
+}
+.arch-diagram svg text {
+  font-family: var(--font-mono);
 }
 
 /* Section 2: Selected Projects + Animated Packet-Flow Architecture Diagram */
@@ -1296,6 +1314,7 @@ html:not(.js) [data-loop-toggle] {
   gap: var(--space-md);
   padding: var(--space-lg);
   background: var(--color-paper);
+  color: var(--color-ink);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
@@ -1401,6 +1420,7 @@ html:not(.js) [data-loop-toggle] {
   gap: var(--space-md);
   padding: var(--space-lg);
   background: var(--color-paper-2);
+  color: var(--color-ink);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
 }
@@ -1571,7 +1591,8 @@ a.contact-row__val:hover {
   }
   .hero {
     min-height: auto;
-    padding-block: var(--space-lg);
+    padding-top: var(--space-lg);
+    padding-bottom: 0;
   }
   .hero__grid,
   .sec__head,
@@ -1633,7 +1654,8 @@ a.contact-row__val:hover {
     display: none;
   }
   .hero {
-    padding-block: var(--space-sm) var(--space-md);
+    padding-top: var(--space-sm);
+    padding-bottom: 0;
   }
   .hero__copy h1 {
     font-size: clamp(1.65rem, 6.4vw, 2.2rem);
@@ -1687,39 +1709,8 @@ a.contact-row__val:hover {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
   }
-  .repo-table thead {
-    display: none;
-  }
-  .repo-table tbody,
-  .repo-table tr,
-  .repo-table td {
-    display: block;
-    width: 100%;
-  }
-  .repo-table tr {
-    padding-block: var(--space-md);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-  }
-  .repo-table td {
-    padding: var(--space-3xs) 0;
-    border-bottom: 0;
-  }
-  .repo-name {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
   .contact-row__val {
     font-size: var(--text-md);
     overflow-wrap: anywhere;
-  }
-  .skills-table th,
-  .skills-table td {
-    display: block;
-    width: 100%;
-    padding-inline: 0;
-  }
-  .skills-table th {
-    border-bottom: 0;
-    padding-bottom: var(--space-2xs);
   }
 }

@@ -114,8 +114,8 @@
     ])
   ];
 
-  const makeChips = (tags = []) => h('ul', { className: 'stack-chips' }, tags.map((tag) =>
-    h('li', { className: 'stack-chip', text: tag })
+  const makeChips = (tags = []) => h('ul', { className: 'stack-codes' }, tags.map((tag) =>
+    h('li', { className: 'stack-code', text: tag })
   ));
 
   const makeArchDiagram = (item) => h('div', { className: 'arch-diagram' }, [
@@ -132,8 +132,7 @@
         }),
         svgEl('text', {
           x: b.x + b.w / 2, y: 42, 'text-anchor': 'middle',
-          fill: b.highlight ? 'var(--color-signal)' : 'var(--color-ink)', 'font-size': 11,
-          'font-family': 'var(--font-mono)'
+          fill: b.highlight ? 'var(--color-signal)' : 'var(--color-ink)', 'font-size': 11
         }, b.label)
       ])
     ])
@@ -197,15 +196,28 @@
     ]);
     mount.appendChild(header);
 
-    // Hero Section (3.1 — 7-second scan)
+    // Ticker anchored cleanly to bottom edge of Hero Stage
+    const tickerBand = h('div', { className: 'ticker-band', 'data-loop': '', 'aria-label': t.ui.tickerAria }, [
+      h('div', { className: 'container ticker-wrap' }, [
+        h('div', { className: 'ticker-viewport' }, [
+          h('div', { className: 'ticker-track' }, [
+            h('ul', { className: 'ticker-list' }, SHARED.tickerItems.map((it) => h('li', { text: it }))),
+            h('ul', { className: 'ticker-list', 'aria-hidden': 'true' }, SHARED.tickerItems.map((it) => h('li', { text: it })))
+          ])
+        ]),
+        h('button', { className: 'btn btn--quiet', type: 'button', 'data-loop-toggle': '', text: tickerState.held ? t.ui.play : t.ui.pause })
+      ])
+    ]);
+
+    // Hero Section (3.1: 7-second scan)
     const curCallout = t.hero.callouts[activeCluster] || t.hero.callouts.all;
     const heroSection = h('section', { className: 'hero', 'aria-labelledby': 'hero-title' }, [
-      h('div', { className: 'container' }, [
+      h('div', { className: 'container hero__stage' }, [
         h('div', { className: 'hero__grid' }, [
           h('div', { className: 'hero__copy' }, [
-            h('h1', { id: 'hero-title' }, [
-              h('span', { className: 'hero__identity', text: t.hero.identity }),
-              h('span', { className: 'hero__headline', text: t.hero.title })
+            h('div', { className: 'hero__title-group' }, [
+              h('p', { className: 'hero__identity', text: t.hero.identity }),
+              h('h1', { id: 'hero-title', text: t.hero.title })
             ]),
             h('p', { className: 'lead', 'data-reveal': '', style: '--i:1', text: t.hero.lead }),
             h('div', { className: 'hero__actions', 'data-reveal': '', style: '--i:2' }, [
@@ -267,20 +279,8 @@
             ])
           ])
         ])
-      ])
-    ]);
-
-    // Ticker
-    const tickerBand = h('div', { className: 'ticker-band', 'data-loop': '', 'aria-label': t.ui.tickerAria }, [
-      h('div', { className: 'container ticker-wrap' }, [
-        h('div', { className: 'ticker-viewport' }, [
-          h('div', { className: 'ticker-track' }, [
-            h('ul', { className: 'ticker-list' }, SHARED.tickerItems.map((it) => h('li', { text: it }))),
-            h('ul', { className: 'ticker-list', 'aria-hidden': 'true' }, SHARED.tickerItems.map((it) => h('li', { text: it })))
-          ])
-        ]),
-        h('button', { className: 'btn btn--quiet', type: 'button', 'data-loop-toggle': '', text: tickerState.held ? t.ui.play : t.ui.pause })
-      ])
+      ]),
+      tickerBand
     ]);
 
     // 1. Experience
@@ -524,7 +524,7 @@
     ]);
 
     const mainEl = h('main', { id: 'main' }, [
-      heroSection, tickerBand, expSection, projSection, reposSection, skillsSection, contactSection
+      heroSection, expSection, projSection, reposSection, skillsSection, contactSection
     ]);
     mount.appendChild(mainEl);
 

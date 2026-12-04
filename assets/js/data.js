@@ -21,8 +21,8 @@ globalThis.PORTFOLIO_DATA = {
   },
   vi: {
     meta: {
-      title: 'Nguyễn Phan Anh Đức – AI Engineer',
-      description: 'Nguyễn Phan Anh Đức – AI Engineer tại VinFast: xây dựng công cụ QA dùng LLM, RAG, agent (LangGraph, MCP), fine-tune LLM nhỏ (QLoRA) và computer vision (YOLO, Swin-T).'
+      title: 'Nguyễn Phan Anh Đức | AI Engineer',
+      description: 'Nguyễn Phan Anh Đức, AI Engineer tại VinFast: xây dựng công cụ QA dùng LLM, RAG, agent (LangGraph, MCP), fine-tune LLM nhỏ (QLoRA) và computer vision (YOLO, Swin-T).'
     },
     ui: {
       skip: 'Bỏ qua tới nội dung',
@@ -56,7 +56,7 @@ globalThis.PORTFOLIO_DATA = {
     ],
     navEmailLabel: 'Email',
     hero: {
-      identity: 'Nguyễn Phan Anh Đức – AI Engineer',
+      identity: 'Nguyễn Phan Anh Đức, AI Engineer',
       title: 'AI Engineer xây hệ thống LLM & Vision chạy thật',
       lead: 'AI Engineer tại VinFast, làm công cụ QA dùng LLM cho kiểm thử phần mềm ô tô; hướng chính là RAG, agent (LangGraph, MCP), fine-tune LLM nhỏ (QLoRA) và computer vision (YOLO, Swin-T).',
       ctaPrimary: 'Liên hệ',
@@ -77,7 +77,7 @@ globalThis.PORTFOLIO_DATA = {
       ],
       callouts: {
         all: { pName: 'Qdrant + vLLM', pVal: '1.800 ticket', sName: 'Qwen3-1.7B', sVal: '91,8% giữ nghĩa' },
-        rag: { pName: 'QA Agent VIVI', pVal: '281 test case', sName: 'Trùng lặp Jira', sVal: '20–30 người dùng' },
+        rag: { pName: 'QA Agent VIVI', pVal: '281 test case', sName: 'Trùng lặp Jira', sVal: '20 đến 30 người dùng' },
         ft: { pName: 'Dữ liệu FluentLoop', pVal: '807 / 267 / 43', sName: 'Qwen3-1.7B QLoRA', sVal: '80,9% sửa đúng' },
         cv: { pName: 'Võng mạc Swin-T', pVal: '5 bộ dữ liệu gộp', sName: 'YOLO X-quang tay', sVal: 'Đo trên tập held-out' }
       }
@@ -188,7 +188,7 @@ globalThis.PORTFOLIO_DATA = {
         {
           id: 'proj-t1', panelId: 'proj-p1',
           rowTitle: 'FluentLoop', rowMeta: '91,8% keep', rowMetaNum: true,
-          heading: 'FluentLoop – Trợ lý luyện nói & ngữ pháp',
+          heading: 'FluentLoop: Trợ lý luyện nói & ngữ pháp',
           problem: 'Người luyện nói tiếng Anh thiếu phản hồi ngữ pháp tức thì có bằng chứng nguồn và mô hình ngôn ngữ nhỏ dễ sửa làm sai lệch ý gốc.',
           approach: 'Ứng dụng Next.js chạy Whisper STT ngay trong trình duyệt, Agent Router nối Grammar RAG (grounding chặt, từ chối khi thiếu bằng chứng), Kokoro TTS + avatar; fine-tune Qwen3-1.7B qua Unsloth QLoRA trên bộ 807 / 267 / 43 (train/dev/blind-test, đã kiểm rò rỉ) cùng bộ test E2E, retrieval, adversarial và language-boundary.',
           svgAria: 'Kiến trúc FluentLoop: Browser Whisper qua Agent Router và Grammar RAG, Qwen3-1.7B QLoRA rồi Kokoro TTS',
@@ -398,8 +398,8 @@ globalThis.PORTFOLIO_DATA = {
   },
   en: {
     meta: {
-      title: 'Nguyen Phan Anh Duc – AI Engineer',
-      description: 'Engineering portfolio of Nguyen Phan Anh Duc – AI Engineer at VinFast building LLM QA agents, RAG, LangGraph, MCP, QLoRA fine-tuning, and computer vision systems.'
+      title: 'Nguyen Phan Anh Duc | AI Engineer',
+      description: 'Engineering portfolio of Nguyen Phan Anh Duc, AI Engineer at VinFast building LLM QA agents, RAG, LangGraph, MCP, QLoRA fine-tuning, and computer vision systems.'
     },
     ui: {
       skip: 'Skip to content',
@@ -433,7 +433,7 @@ globalThis.PORTFOLIO_DATA = {
     ],
     navEmailLabel: 'Email',
     hero: {
-      identity: 'Nguyen Phan Anh Duc – AI Engineer',
+      identity: 'Nguyen Phan Anh Duc, AI Engineer',
       title: 'AI Engineer building LLM & vision systems that ship.',
       lead: 'AI Engineer at VinFast building LLM-powered QA tooling for automotive software testing; focused on RAG, agents (LangGraph, MCP), small-LLM QLoRA fine-tuning, and computer vision (YOLO, Swin-T).',
       ctaPrimary: 'Contact',
@@ -454,7 +454,7 @@ globalThis.PORTFOLIO_DATA = {
       ],
       callouts: {
         all: { pName: 'Qdrant + vLLM', pVal: '1,800 tickets', sName: 'Qwen3-1.7B', sVal: '91.8% preserved' },
-        rag: { pName: 'VIVI QA Agent', pVal: '281 test cases', sName: 'Jira Duplicate', sVal: '20–30 internal users' },
+        rag: { pName: 'VIVI QA Agent', pVal: '281 test cases', sName: 'Jira Duplicate', sVal: '20 to 30 internal users' },
         ft: { pName: 'FluentLoop Dataset', pVal: '807 / 267 / 43', sName: 'Qwen3-1.7B QLoRA', sVal: '80.9% exact match' },
         cv: { pName: 'Fundus Swin-T', pVal: '5 merged datasets', sName: 'Hand X-ray YOLO', sVal: 'Held-out evaluation' }
       }
@@ -565,7 +565,7 @@ globalThis.PORTFOLIO_DATA = {
         {
           id: 'proj-t1', panelId: 'proj-p1',
           rowTitle: 'FluentLoop', rowMeta: '91.8% keep', rowMetaNum: true,
-          heading: 'FluentLoop – Speaking & Grammar Assistant',
+          heading: 'FluentLoop: Speaking & Grammar Assistant',
           problem: 'English speaking learners lack immediate grammar feedback grounded in verified rules, while small LLMs easily distort original speaker intent.',
           approach: 'Built Next.js app with in-browser Whisper STT, Agent Router + grounded Grammar RAG (refuses when evidence is missing), Kokoro TTS + avatar; QLoRA fine-tuned Qwen3-1.7B via Unsloth on leak-checked 807 / 267 / 43 (train/dev/blind-test) split with E2E, retrieval, adversarial, and language-boundary tests.',
           svgAria: 'FluentLoop architecture: Browser Whisper through Agent + Grammar RAG, Qwen3-1.7B QLoRA, and Kokoro TTS',
