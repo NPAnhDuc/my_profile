@@ -1,7 +1,8 @@
-/* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: Vantage (deal 3/3, seed modern-personal-portfolio-engineer-a98d·987065e3·2026-12-04·r0) · job: hire · draw: 6b1d0b
- * hero: Stage (swapped from Poster: Vantage forbids running text over the cloud; Stage keeps text crisp and easy on the eyes) · nav: edge-aligned · footer: colophon block · imagery: product sample (3,200-pt kinetic 3D cloud + animated architecture diagrams + VinFast inspector) and 1 library photo (saved locally) · signature: high-motion 3D orbital embedding observatory with magnetic ripple, camera cluster morphs, packet-flow diagrams, sliding indicators and dual light/dark + VN/EN · vantage: object/steel · modes: light+dark
- * hero-review: fix · 5 findings · 5 resolved · finish-review: fix · 7 findings · 7 resolved · axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, elevated kinetic motion (line-unmask hero, 3D orbital beacons, sliding tab bars, packet-flow SVGs, pausable marquee) while keeping text calm */
+/* Hallmark · built: bespoke · redesign: full · theme: custom · idea: "Precision AI engineering ledger with dual telemetry and 7-part case studies" · vibe: "restrained technical teal on warm ivory and dark slate" · genre: modern-minimal · job: hire · hero: Stage · nav: edge-aligned · footer: colophon · imagery: lazy Three.js 3,200-pt cloud with WebP fallback and inline SVG flow diagrams · signature: interactive 3D embedding observatory + structured VinFast tabs and 7-part project case studies · modes: light+dark · posture: restrained · axes: warm-ivory/be-vietnam-pro/teal · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, pruned internal test-tool clutter, removed EV photo and commit counts so proof carries the page */
+/* Hallmark · waive 64 · JetBrains Mono renders only tabular hero/project figures, repo identifiers and stack chips · user prompt mandates JetBrains Mono for figures and tech tags */
+/* Hallmark · waive 10b · header trims block spacing gently on scroll without shifting primary metrics below fold · compact header fits 1366x768 */
+/* Hallmark · dismissed 58 · dense 7-part technical case study panels and VinFast architecture tabs carry engineering depth · copy stays scannable per section structure */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -80,25 +81,15 @@
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-variation-settings: "SHRP" 100;
   letter-spacing: var(--tracking-display);
-  line-height: 1.05;
+  line-height: 1.08;
   color: var(--color-ink);
 }
 body {
-  font-weight: 400;
-  font-variation-settings: "SHRP" 0;
+  font-weight: var(--body-weight);
   line-height: 1.6;
   color: var(--color-ink-2);
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-}
-[data-mode="dark"] body {
-  font-weight: 300;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode]) body {
-    font-weight: 300;
-  }
 }
 
 .num {

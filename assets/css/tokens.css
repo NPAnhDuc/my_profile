@@ -2,51 +2,86 @@
   color-scheme: light dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-display-s: clamp(2.125rem, 3.6vw + 0.5rem, 3.5rem); --text-display: clamp(2.25rem, 3.8vw + 0.5rem, 3.85rem);
+  --text-section: clamp(1.875rem, 2.2vw + 0.875rem, 3rem); --text-title: clamp(1.2rem, 0.75vw + 0.875rem, 1.5rem); --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.16 27); --color-success: oklch(48% 0.14 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --container: 1360px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 112px; --section-gap: 136px; --section-gap-l: 160px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* Light mode (daylight precision instrument) */
-  --color-paper: oklch(97.5% 0.006 235); --color-paper-2: oklch(94.5% 0.009 235); --color-paper-3: oklch(91% 0.012 235);
-  --color-ink: oklch(17% 0.015 235); --color-ink-2: oklch(31% 0.015 235); --color-muted: oklch(46% 0.015 235);
-  --color-rule: oklch(84% 0.012 235); --color-rule-2: oklch(64% 0.015 235);
-  --color-accent: oklch(86% 0.19 126); --color-accent-hi: oklch(90% 0.17 126); --color-accent-ink: oklch(18% 0.04 126);
-  --color-signal: oklch(44% 0.15 126); --color-focus: oklch(44% 0.15 126);
-  --point-lo: oklch(72% 0.03 235); --point-mid: oklch(46% 0.04 235); --point-hi: oklch(20% 0.02 235);
-  --color-slot: oklch(91% 0.012 235);
+  /* Light mode: Warm Ivory + Precision Teal (hue ~182deg, WCAG AA >= 5.09:1) */
+  --color-paper: #FAF7F2;
+  --color-paper-2: #F2EDE4;
+  --color-paper-3: #E8E1D5;
+  --color-ink: #161A1B;
+  --color-ink-2: #353C3E;
+  --color-muted: #555E61;
+  --color-rule: #DCD6CA;
+  --color-rule-2: #B5AEA0;
+  --color-accent: #0C6F73;
+  --color-accent-hi: #09585B;
+  --color-accent-ink: #FAF7F2;
+  --color-signal: #0C6F73;
+  --color-focus: #0C6F73;
+  --color-error: #B43832;
+  --color-success: #167347;
+  --point-lo: #B5AEA0;
+  --point-mid: #555E61;
+  --point-hi: #161A1B;
+  --color-slot: #F2EDE4;
 
-  --font-display: "Geologica", ui-sans-serif, system-ui, sans-serif; --font-body: "Geologica", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-card: 8px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
   --shadow-card: none;
-  --tracking-display: -0.035em; --display-weight: 400;
+  --tracking-display: -0.03em; --display-weight: 600; --body-weight: 400;
 }
 
 [data-mode="dark"] {
-  --color-paper: oklch(13.5% 0.012 235); --color-paper-2: oklch(17% 0.014 235); --color-paper-3: oklch(21% 0.016 235);
-  --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
-  --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
-  --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126);
-  --color-signal: oklch(89% 0.19 126); --color-focus: oklch(89% 0.19 126);
-  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
-  --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
-  --color-slot: oklch(21% 0.016 235);
-  --display-weight: 300;
+  --color-paper: #0E1213;
+  --color-paper-2: #151B1D;
+  --color-paper-3: #1D2528;
+  --color-ink: #F1F5F4;
+  --color-ink-2: #C5CECD;
+  --color-muted: #8E9B9A;
+  --color-rule: #273134;
+  --color-rule-2: #3A474B;
+  --color-accent: #35D0C7;
+  --color-accent-hi: #5FE0D8;
+  --color-accent-ink: #071B1A;
+  --color-signal: #35D0C7;
+  --color-focus: #35D0C7;
+  --color-error: #EE7A74;
+  --color-success: #4CD495;
+  --point-lo: #273134;
+  --point-mid: #8E9B9A;
+  --point-hi: #F1F5F4;
+  --color-slot: #151B1D;
+  --display-weight: 600; --body-weight: 300;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
-    --color-paper: oklch(13.5% 0.012 235); --color-paper-2: oklch(17% 0.014 235); --color-paper-3: oklch(21% 0.016 235);
-    --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
-    --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
-    --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126);
-    --color-signal: oklch(89% 0.19 126); --color-focus: oklch(89% 0.19 126);
-    --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
-    --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
-    --color-slot: oklch(21% 0.016 235);
-    --display-weight: 300;
+    --color-paper: #0E1213;
+    --color-paper-2: #151B1D;
+    --color-paper-3: #1D2528;
+    --color-ink: #F1F5F4;
+    --color-ink-2: #C5CECD;
+    --color-muted: #8E9B9A;
+    --color-rule: #273134;
+    --color-rule-2: #3A474B;
+    --color-accent: #35D0C7;
+    --color-accent-hi: #5FE0D8;
+    --color-accent-ink: #071B1A;
+    --color-signal: #35D0C7;
+    --color-focus: #35D0C7;
+    --color-error: #EE7A74;
+    --color-success: #4CD495;
+    --point-lo: #273134;
+    --point-mid: #8E9B9A;
+    --point-hi: #F1F5F4;
+    --color-slot: #151B1D;
+    --display-weight: 600; --body-weight: 300;
   }
 }
