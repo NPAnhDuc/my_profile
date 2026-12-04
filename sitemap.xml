@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://npanhduc.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://npanhduc.github.io/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://npanhduc.github.io/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://npanhduc.github.io/"/>
+    <loc>https://my-profile-pcfe.onrender.com/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://my-profile-pcfe.onrender.com/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://my-profile-pcfe.onrender.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://my-profile-pcfe.onrender.com/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
